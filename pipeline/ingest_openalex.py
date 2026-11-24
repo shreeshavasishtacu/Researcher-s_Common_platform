@@ -17,12 +17,12 @@ SELECT = ("id,doi,title,publication_year,abstract_inverted_index,"
 
 # area name -> search text. Edit these to match your departments.
 AREAS = {
-    "machine_learning": "machine learning",
-    "signal_processing": "signal processing",
-    "databases": "database systems",
-    "networks": "computer networks",
-    "wireless_rf": "wireless communication antenna",
-    "bioinformatics": "bioinformatics",
+    "machine_learning": '"machine learning" OR "deep learning" OR "neural network"',
+    "signal_processing": '"signal processing" OR "digital filter" OR "wavelet transform"',
+    "databases": '"relational database" OR "data warehouse" OR "query optimization" OR "NoSQL"',
+    "networks": '"computer network" OR "routing protocol" OR "network security" OR "software-defined networking"',
+    "wireless_rf": '"wireless communication" OR "antenna" OR "MIMO" OR "radio frequency"',
+    "bioinformatics": '"bioinformatics" OR "genome sequencing"',
 }
 
 client = Minio(
@@ -32,19 +32,21 @@ client = Minio(
     secure=False,
 )
 if not client.bucket_exists(BUCKET):
+    for obj in client.list_objects(BUCKET, prefix="openalex/", recursive=True):
+        client.remove_object(BUCKET, obj.object_name)
     client.make_bucket(BUCKET)
 
 
 def fetch_page(search, cursor):
     params = {
-        "search": search,
-        "filter": "has_abstract:true,publication_year:2015-2025",
+        "filter": f"title_and_abstract.search:{search},has_abstract:true,publication_year:2015-2025",
         "sort": "cited_by_count:desc",
         "per_page": PER_PAGE,
         "select": SELECT,
         "cursor": cursor,
         "api_key": API_KEY,
     }
+    
     for attempt in range(4):
         r = requests.get(BASE, params=params, timeout=60)
         if r.status_code == 429:

@@ -1,0 +1,975 @@
+{
+  "seed": 99,
+  "generated_at": "2026-11-24T10:07:44.227970+00:00",
+  "duplicate_papers": [
+    {
+      "original_id": 854,
+      "duplicate_id": 1176,
+      "title_change": "preprint_marker"
+    },
+    {
+      "original_id": 805,
+      "duplicate_id": 1177,
+      "title_change": "typos"
+    },
+    {
+      "original_id": 419,
+      "duplicate_id": 1178,
+      "title_change": "drop_subtitle"
+    },
+    {
+      "original_id": 374,
+      "duplicate_id": 1179,
+      "title_change": "preprint_marker"
+    },
+    {
+      "original_id": 486,
+      "duplicate_id": 1180,
+      "title_change": "drop_subtitle"
+    },
+    {
+      "original_id": 526,
+      "duplicate_id": 1181,
+      "title_change": "typos"
+    },
+    {
+      "original_id": 279,
+      "duplicate_id": 1182,
+      "title_change": "lowercase_no_punct"
+    },
+    {
+      "original_id": 184,
+      "duplicate_id": 1183,
+      "title_change": "drop_subtitle"
+    },
+    {
+      "original_id": 532,
+      "duplicate_id": 1184,
+      "title_change": "drop_subtitle"
+    },
+    {
+      "original_id": 810,
+      "duplicate_id": 1185,
+      "title_change": "typos"
+    },
+    {
+      "original_id": 1124,
+      "duplicate_id": 1186,
+      "title_change": "drop_subtitle"
+    },
+    {
+      "original_id": 1140,
+      "duplicate_id": 1187,
+      "title_change": "lowercase_no_punct"
+    },
+    {
+      "original_id": 190,
+      "duplicate_id": 1188,
+      "title_change": "drop_subtitle"
+    },
+    {
+      "original_id": 1037,
+      "duplicate_id": 1189,
+      "title_change": "preprint_marker"
+    },
+    {
+      "original_id": 417,
+      "duplicate_id": 1190,
+      "title_change": "lowercase_no_punct"
+    },
+    {
+      "original_id": 890,
+      "duplicate_id": 1191,
+      "title_change": "drop_subtitle"
+    },
+    {
+      "original_id": 457,
+      "duplicate_id": 1192,
+      "title_change": "typos"
+    },
+    {
+      "original_id": 791,
+      "duplicate_id": 1193,
+      "title_change": "lowercase_no_punct"
+    },
+    {
+      "original_id": 820,
+      "duplicate_id": 1194,
+      "title_change": "lowercase_no_punct"
+    },
+    {
+      "original_id": 449,
+      "duplicate_id": 1195,
+      "title_change": "typos"
+    },
+    {
+      "original_id": 318,
+      "duplicate_id": 1196,
+      "title_change": "preprint_marker"
+    },
+    {
+      "original_id": 976,
+      "duplicate_id": 1197,
+      "title_change": "preprint_marker"
+    },
+    {
+      "original_id": 718,
+      "duplicate_id": 1198,
+      "title_change": "drop_subtitle"
+    },
+    {
+      "original_id": 176,
+      "duplicate_id": 1199,
+      "title_change": "preprint_marker"
+    },
+    {
+      "original_id": 1119,
+      "duplicate_id": 1200,
+      "title_change": "lowercase_no_punct"
+    },
+    {
+      "original_id": 186,
+      "duplicate_id": 1201,
+      "title_change": "typos"
+    },
+    {
+      "original_id": 993,
+      "duplicate_id": 1202,
+      "title_change": "typos"
+    },
+    {
+      "original_id": 671,
+      "duplicate_id": 1203,
+      "title_change": "typos"
+    },
+    {
+      "original_id": 850,
+      "duplicate_id": 1204,
+      "title_change": "typos"
+    },
+    {
+      "original_id": 92,
+      "duplicate_id": 1205,
+      "title_change": "preprint_marker"
+    },
+    {
+      "original_id": 574,
+      "duplicate_id": 1206,
+      "title_change": "drop_subtitle"
+    },
+    {
+      "original_id": 18,
+      "duplicate_id": 1207,
+      "title_change": "typos"
+    },
+    {
+      "original_id": 898,
+      "duplicate_id": 1208,
+      "title_change": "typos"
+    },
+    {
+      "original_id": 428,
+      "duplicate_id": 1209,
+      "title_change": "lowercase_no_punct"
+    },
+    {
+      "original_id": 767,
+      "duplicate_id": 1210,
+      "title_change": "drop_subtitle"
+    },
+    {
+      "original_id": 1131,
+      "duplicate_id": 1211,
+      "title_change": "drop_subtitle"
+    },
+    {
+      "original_id": 172,
+      "duplicate_id": 1212,
+      "title_change": "typos"
+    },
+    {
+      "original_id": 978,
+      "duplicate_id": 1213,
+      "title_change": "lowercase_no_punct"
+    },
+    {
+      "original_id": 1099,
+      "duplicate_id": 1214,
+      "title_change": "lowercase_no_punct"
+    },
+    {
+      "original_id": 414,
+      "duplicate_id": 1215,
+      "title_change": "lowercase_no_punct"
+    },
+    {
+      "original_id": 979,
+      "duplicate_id": 1216,
+      "title_change": "preprint_marker"
+    },
+    {
+      "original_id": 110,
+      "duplicate_id": 1217,
+      "title_change": "preprint_marker"
+    },
+    {
+      "original_id": 757,
+      "duplicate_id": 1218,
+      "title_change": "lowercase_no_punct"
+    },
+    {
+      "original_id": 271,
+      "duplicate_id": 1219,
+      "title_change": "typos"
+    },
+    {
+      "original_id": 456,
+      "duplicate_id": 1220,
+      "title_change": "drop_subtitle"
+    },
+    {
+      "original_id": 336,
+      "duplicate_id": 1221,
+      "title_change": "typos"
+    },
+    {
+      "original_id": 932,
+      "duplicate_id": 1222,
+      "title_change": "preprint_marker"
+    },
+    {
+      "original_id": 371,
+      "duplicate_id": 1223,
+      "title_change": "preprint_marker"
+    },
+    {
+      "original_id": 1065,
+      "duplicate_id": 1224,
+      "title_change": "typos"
+    },
+    {
+      "original_id": 368,
+      "duplicate_id": 1225,
+      "title_change": "lowercase_no_punct"
+    },
+    {
+      "original_id": 80,
+      "duplicate_id": 1226,
+      "title_change": "typos"
+    },
+    {
+      "original_id": 231,
+      "duplicate_id": 1227,
+      "title_change": "lowercase_no_punct"
+    },
+    {
+      "original_id": 51,
+      "duplicate_id": 1228,
+      "title_change": "lowercase_no_punct"
+    },
+    {
+      "original_id": 358,
+      "duplicate_id": 1229,
+      "title_change": "lowercase_no_punct"
+    },
+    {
+      "original_id": 1004,
+      "duplicate_id": 1230,
+      "title_change": "typos"
+    },
+    {
+      "original_id": 885,
+      "duplicate_id": 1231,
+      "title_change": "typos"
+    },
+    {
+      "original_id": 173,
+      "duplicate_id": 1232,
+      "title_change": "preprint_marker"
+    },
+    {
+      "original_id": 899,
+      "duplicate_id": 1233,
+      "title_change": "typos"
+    },
+    {
+      "original_id": 183,
+      "duplicate_id": 1234,
+      "title_change": "lowercase_no_punct"
+    },
+    {
+      "original_id": 299,
+      "duplicate_id": 1235,
+      "title_change": "drop_subtitle"
+    }
+  ],
+  "author_variants": [
+    {
+      "paper_id": 1054,
+      "canonical": "Zhaohui Yang",
+      "variant": "Z. Yang",
+      "style": "initial_last"
+    },
+    {
+      "paper_id": 141,
+      "canonical": "David S. Goodsell",
+      "variant": "David G.",
+      "style": "first_last_initial"
+    },
+    {
+      "paper_id": 1148,
+      "canonical": "Mugen Peng",
+      "variant": "Mugen P.",
+      "style": "first_last_initial"
+    },
+    {
+      "paper_id": 1136,
+      "canonical": "Robert W. Heath",
+      "variant": "Heath, Robert",
+      "style": "last_comma_first"
+    },
+    {
+      "paper_id": 1063,
+      "canonical": "Kwang\u2010Cheng Chen",
+      "variant": "K. Chen",
+      "style": "initial_last"
+    },
+    {
+      "paper_id": 613,
+      "canonical": "Min Chen",
+      "variant": "M. Chen",
+      "style": "initial_last"
+    },
+    {
+      "paper_id": 717,
+      "canonical": "Yaohua Sun",
+      "variant": "Yaohua S.",
+      "style": "first_last_initial"
+    },
+    {
+      "paper_id": 1041,
+      "canonical": "Arumugam Nallanathan",
+      "variant": "Arumugam N.",
+      "style": "first_last_initial"
+    },
+    {
+      "paper_id": 846,
+      "canonical": "Emil Bj\u00f6rnson",
+      "variant": "Emil B.",
+      "style": "first_last_initial"
+    },
+    {
+      "paper_id": 63,
+      "canonical": "Christine M. Albert",
+      "variant": "C. Albert",
+      "style": "initial_last"
+    },
+    {
+      "paper_id": 15,
+      "canonical": "H\u00e9ctor Bueno",
+      "variant": "H\u00e9ctor B.",
+      "style": "first_last_initial"
+    },
+    {
+      "paper_id": 607,
+      "canonical": "Lajos Hanzo",
+      "variant": "Lajos H.",
+      "style": "first_last_initial"
+    },
+    {
+      "paper_id": 277,
+      "canonical": "Yuyu Luo",
+      "variant": "Luo, Yuyu",
+      "style": "last_comma_first"
+    },
+    {
+      "paper_id": 773,
+      "canonical": "Martin Reisslein",
+      "variant": "Martin R.",
+      "style": "first_last_initial"
+    },
+    {
+      "paper_id": 47,
+      "canonical": "Llion Jones",
+      "variant": "Llion J.",
+      "style": "first_last_initial"
+    },
+    {
+      "paper_id": 442,
+      "canonical": "Geoffrey E. Hinton",
+      "variant": "Geoffrey H.",
+      "style": "first_last_initial"
+    },
+    {
+      "paper_id": 165,
+      "canonical": "Thomas J. Mitchell",
+      "variant": "T. Mitchell",
+      "style": "initial_last"
+    },
+    {
+      "paper_id": 431,
+      "canonical": "Kaiming He",
+      "variant": "K. He",
+      "style": "initial_last"
+    },
+    {
+      "paper_id": 397,
+      "canonical": "Hans Lehrach",
+      "variant": "H. Lehrach",
+      "style": "initial_last"
+    },
+    {
+      "paper_id": 998,
+      "canonical": "George C. Alexandropoulos",
+      "variant": "Alexandropoulos, George",
+      "style": "last_comma_first"
+    },
+    {
+      "paper_id": 1012,
+      "canonical": "Rui Zhang",
+      "variant": "Zhang, Rui",
+      "style": "last_comma_first"
+    },
+    {
+      "paper_id": 1111,
+      "canonical": "Gijs Nelemans",
+      "variant": "Nelemans, Gijs",
+      "style": "last_comma_first"
+    },
+    {
+      "paper_id": 1138,
+      "canonical": "Wei Chen",
+      "variant": "W. Chen",
+      "style": "initial_last"
+    },
+    {
+      "paper_id": 46,
+      "canonical": "Carla A. Cummins",
+      "variant": "Cummins, Carla",
+      "style": "last_comma_first"
+    },
+    {
+      "paper_id": 452,
+      "canonical": "Demis Hassabis",
+      "variant": "D. Hassabis",
+      "style": "initial_last"
+    },
+    {
+      "paper_id": 101,
+      "canonical": "Harry Namkoong",
+      "variant": "H. Namkoong",
+      "style": "initial_last"
+    },
+    {
+      "paper_id": 181,
+      "canonical": "Hui Feng",
+      "variant": "H. Feng",
+      "style": "initial_last"
+    },
+    {
+      "paper_id": 584,
+      "canonical": "Barret Zoph",
+      "variant": "Barret Z.",
+      "style": "first_last_initial"
+    },
+    {
+      "paper_id": 441,
+      "canonical": "Aleksander M\u0105dry",
+      "variant": "Aleksander M.",
+      "style": "first_last_initial"
+    },
+    {
+      "paper_id": 309,
+      "canonical": "Mohammad Alizadeh",
+      "variant": "Alizadeh, Mohammad",
+      "style": "last_comma_first"
+    },
+    {
+      "paper_id": 695,
+      "canonical": "Athanasios V. Vasilakos",
+      "variant": "Athanasios V.",
+      "style": "first_last_initial"
+    },
+    {
+      "paper_id": 668,
+      "canonical": "Jude Okwuibe",
+      "variant": "Okwuibe, Jude",
+      "style": "last_comma_first"
+    },
+    {
+      "paper_id": 815,
+      "canonical": "Hien Quoc Ngo",
+      "variant": "H. Ngo",
+      "style": "initial_last"
+    },
+    {
+      "paper_id": 556,
+      "canonical": "Jan Eric Lenssen",
+      "variant": "Jan L.",
+      "style": "first_last_initial"
+    },
+    {
+      "paper_id": 102,
+      "canonical": "Gary J. Olsen",
+      "variant": "Gary O.",
+      "style": "first_last_initial"
+    },
+    {
+      "paper_id": 43,
+      "canonical": "Mark Gerstein",
+      "variant": "M. Gerstein",
+      "style": "initial_last"
+    },
+    {
+      "paper_id": 497,
+      "canonical": "Xiangnan He",
+      "variant": "He, Xiangnan",
+      "style": "last_comma_first"
+    },
+    {
+      "paper_id": 1044,
+      "canonical": "Jianmin Lu",
+      "variant": "Lu, Jianmin",
+      "style": "last_comma_first"
+    },
+    {
+      "paper_id": 601,
+      "canonical": "Ping Wang",
+      "variant": "Ping W.",
+      "style": "first_last_initial"
+    },
+    {
+      "paper_id": 735,
+      "canonical": "Quamar Niyaz",
+      "variant": "Quamar N.",
+      "style": "first_last_initial"
+    },
+    {
+      "paper_id": 543,
+      "canonical": "Bo Chen",
+      "variant": "Bo C.",
+      "style": "first_last_initial"
+    },
+    {
+      "paper_id": 1089,
+      "canonical": "Zhang\u2010Cheng Hao",
+      "variant": "Z. Hao",
+      "style": "initial_last"
+    },
+    {
+      "paper_id": 1006,
+      "canonical": "Peiying Zhu",
+      "variant": "P. Zhu",
+      "style": "initial_last"
+    },
+    {
+      "paper_id": 1,
+      "canonical": "Andrew Cowie",
+      "variant": "Andrew C.",
+      "style": "first_last_initial"
+    },
+    {
+      "paper_id": 923,
+      "canonical": "Merouane Abdelkader Debbah",
+      "variant": "M. Debbah",
+      "style": "initial_last"
+    },
+    {
+      "paper_id": 1167,
+      "canonical": "Luiz F. M. Vieira",
+      "variant": "Vieira, Luiz",
+      "style": "last_comma_first"
+    },
+    {
+      "paper_id": 1096,
+      "canonical": "Rui Zhang",
+      "variant": "Zhang, Rui",
+      "style": "last_comma_first"
+    },
+    {
+      "paper_id": 1149,
+      "canonical": "Rui Zhang",
+      "variant": "Rui Z.",
+      "style": "first_last_initial"
+    },
+    {
+      "paper_id": 891,
+      "canonical": "Changsheng Wu",
+      "variant": "Wu, Changsheng",
+      "style": "last_comma_first"
+    },
+    {
+      "paper_id": 966,
+      "canonical": "Jiayi Zhang",
+      "variant": "J. Zhang",
+      "style": "initial_last"
+    },
+    {
+      "paper_id": 995,
+      "canonical": "J. R. Gair",
+      "variant": "Gair, J.",
+      "style": "last_comma_first"
+    },
+    {
+      "paper_id": 1052,
+      "canonical": "Petar Popovski",
+      "variant": "Petar P.",
+      "style": "first_last_initial"
+    },
+    {
+      "paper_id": 434,
+      "canonical": "Rajat Monga",
+      "variant": "Rajat M.",
+      "style": "first_last_initial"
+    },
+    {
+      "paper_id": 387,
+      "canonical": "Rozalina G. McCoy",
+      "variant": "R. McCoy",
+      "style": "initial_last"
+    },
+    {
+      "paper_id": 427,
+      "canonical": "Aaron C. Courville",
+      "variant": "Aaron C.",
+      "style": "first_last_initial"
+    },
+    {
+      "paper_id": 232,
+      "canonical": "Ion Gabriel Stoica",
+      "variant": "Stoica, Ion",
+      "style": "last_comma_first"
+    },
+    {
+      "paper_id": 255,
+      "canonical": "Peter A. Boncz",
+      "variant": "Boncz, Peter",
+      "style": "last_comma_first"
+    },
+    {
+      "paper_id": 994,
+      "canonical": "Qingqing Wu",
+      "variant": "Wu, Qingqing",
+      "style": "last_comma_first"
+    },
+    {
+      "paper_id": 884,
+      "canonical": "Andrew Francis Hill",
+      "variant": "A. Hill",
+      "style": "initial_last"
+    },
+    {
+      "paper_id": 1001,
+      "canonical": "Rui Zhang",
+      "variant": "R. Zhang",
+      "style": "initial_last"
+    },
+    {
+      "paper_id": 894,
+      "canonical": "Merouane Abdelkader Debbah",
+      "variant": "M. Debbah",
+      "style": "initial_last"
+    },
+    {
+      "paper_id": 1115,
+      "canonical": "Rui Zhang",
+      "variant": "Zhang, Rui",
+      "style": "last_comma_first"
+    },
+    {
+      "paper_id": 126,
+      "canonical": "Tiago Grego",
+      "variant": "Grego, Tiago",
+      "style": "last_comma_first"
+    },
+    {
+      "paper_id": 22,
+      "canonical": "Philip Hugenholtz",
+      "variant": "Philip H.",
+      "style": "first_last_initial"
+    },
+    {
+      "paper_id": 220,
+      "canonical": "Mohammad Alizadeh",
+      "variant": "Alizadeh, Mohammad",
+      "style": "last_comma_first"
+    },
+    {
+      "paper_id": 132,
+      "canonical": "Neal R. Conrad",
+      "variant": "Neal C.",
+      "style": "first_last_initial"
+    },
+    {
+      "paper_id": 429,
+      "canonical": "Sebastian W. Bodenstein",
+      "variant": "Sebastian B.",
+      "style": "first_last_initial"
+    },
+    {
+      "paper_id": 351,
+      "canonical": "Holly K. Van Houten",
+      "variant": "Holly H.",
+      "style": "first_last_initial"
+    },
+    {
+      "paper_id": 580,
+      "canonical": "Andrej Karpathy",
+      "variant": "A. Karpathy",
+      "style": "initial_last"
+    },
+    {
+      "paper_id": 933,
+      "canonical": "Shirui Pan",
+      "variant": "S. Pan",
+      "style": "initial_last"
+    },
+    {
+      "paper_id": 329,
+      "canonical": "Duckhyun Chang",
+      "variant": "Chang, Duckhyun",
+      "style": "last_comma_first"
+    },
+    {
+      "paper_id": 962,
+      "canonical": "Arnan Mitchell",
+      "variant": "Mitchell, Arnan",
+      "style": "last_comma_first"
+    },
+    {
+      "paper_id": 818,
+      "canonical": "Marko Lon\u010dar",
+      "variant": "M. Lon\u010dar",
+      "style": "initial_last"
+    },
+    {
+      "paper_id": 1083,
+      "canonical": "Christos Masouros",
+      "variant": "C. Masouros",
+      "style": "initial_last"
+    },
+    {
+      "paper_id": 26,
+      "canonical": "Tom\u00e1\u0161 Flouri",
+      "variant": "Flouri, Tom\u00e1\u0161",
+      "style": "last_comma_first"
+    },
+    {
+      "paper_id": 422,
+      "canonical": "Jian Sun",
+      "variant": "J. Sun",
+      "style": "initial_last"
+    },
+    {
+      "paper_id": 1101,
+      "canonical": "Christos Masouros",
+      "variant": "Christos M.",
+      "style": "first_last_initial"
+    },
+    {
+      "paper_id": 533,
+      "canonical": "Geoffrey E. Hinton",
+      "variant": "Geoffrey H.",
+      "style": "first_last_initial"
+    },
+    {
+      "paper_id": 1117,
+      "canonical": "J. R. Gair",
+      "variant": "J. Gair",
+      "style": "initial_last"
+    },
+    {
+      "paper_id": 480,
+      "canonical": "Ian Goodfellow",
+      "variant": "Ian G.",
+      "style": "first_last_initial"
+    },
+    {
+      "paper_id": 13,
+      "canonical": "Minoru I. Kanehisa",
+      "variant": "Kanehisa, Minoru",
+      "style": "last_comma_first"
+    },
+    {
+      "paper_id": 583,
+      "canonical": "Sergey Levine",
+      "variant": "Sergey L.",
+      "style": "first_last_initial"
+    },
+    {
+      "paper_id": 866,
+      "canonical": "Cunhua Pan",
+      "variant": "Cunhua P.",
+      "style": "first_last_initial"
+    },
+    {
+      "paper_id": 520,
+      "canonical": "John Schulman",
+      "variant": "Schulman, John",
+      "style": "last_comma_first"
+    },
+    {
+      "paper_id": 476,
+      "canonical": "Ziwei Liu",
+      "variant": "Ziwei L.",
+      "style": "first_last_initial"
+    },
+    {
+      "paper_id": 1040,
+      "canonical": "Merouane Abdelkader Debbah",
+      "variant": "Debbah, Merouane",
+      "style": "last_comma_first"
+    },
+    {
+      "paper_id": 479,
+      "canonical": "Leonidas J. Guibas",
+      "variant": "L. Guibas",
+      "style": "initial_last"
+    },
+    {
+      "paper_id": 1128,
+      "canonical": "Suzhi Bi",
+      "variant": "Suzhi B.",
+      "style": "first_last_initial"
+    },
+    {
+      "paper_id": 1161,
+      "canonical": "Wei Jiang",
+      "variant": "Wei J.",
+      "style": "first_last_initial"
+    },
+    {
+      "paper_id": 1164,
+      "canonical": "Tie Jun Cui",
+      "variant": "Cui, Tie",
+      "style": "last_comma_first"
+    },
+    {
+      "paper_id": 1143,
+      "canonical": "Robert Schober",
+      "variant": "R. Schober",
+      "style": "initial_last"
+    },
+    {
+      "paper_id": 29,
+      "canonical": "Robert D. Finn",
+      "variant": "Robert F.",
+      "style": "first_last_initial"
+    },
+    {
+      "paper_id": 469,
+      "canonical": "Oriol Vinyals",
+      "variant": "O. Vinyals",
+      "style": "initial_last"
+    },
+    {
+      "paper_id": 426,
+      "canonical": "Sanjay Ghemawat",
+      "variant": "S. Ghemawat",
+      "style": "initial_last"
+    },
+    {
+      "paper_id": 872,
+      "canonical": "Gregory Y.H. Lip",
+      "variant": "Gregory L.",
+      "style": "first_last_initial"
+    },
+    {
+      "paper_id": 272,
+      "canonical": "Busola Sulaimon",
+      "variant": "B. Sulaimon",
+      "style": "initial_last"
+    },
+    {
+      "paper_id": 453,
+      "canonical": "Daniel Ramage",
+      "variant": "D. Ramage",
+      "style": "initial_last"
+    },
+    {
+      "paper_id": 45,
+      "canonical": "Thomas Scott Brettin",
+      "variant": "Thomas B.",
+      "style": "first_last_initial"
+    },
+    {
+      "paper_id": 1009,
+      "canonical": "Andreas F. Molisch",
+      "variant": "Molisch, Andreas",
+      "style": "last_comma_first"
+    },
+    {
+      "paper_id": 420,
+      "canonical": "Alan Yuille",
+      "variant": "A. Yuille",
+      "style": "initial_last"
+    }
+  ],
+  "spam_accounts": [
+    {
+      "user_id": 61,
+      "username": "cheap.essay.help",
+      "burst_start": "2026-10-02T11:07:44.227970+00:00",
+      "burst_end": "2026-10-02T12:12:37.227970+00:00",
+      "n_posts": 29
+    },
+    {
+      "user_id": 62,
+      "username": "crypto.research.deals",
+      "burst_start": "2026-10-05T07:07:44.227970+00:00",
+      "burst_end": "2026-10-05T08:14:15.227970+00:00",
+      "n_posts": 32
+    },
+    {
+      "user_id": 63,
+      "username": "fast.thesis.writer",
+      "burst_start": "2026-09-02T02:07:44.227970+00:00",
+      "burst_end": "2026-09-02T03:24:51.227970+00:00",
+      "n_posts": 32
+    },
+    {
+      "user_id": 64,
+      "username": "get.followers.now",
+      "burst_start": "2026-10-05T09:07:44.227970+00:00",
+      "burst_end": "2026-10-05T10:10:43.227970+00:00",
+      "n_posts": 29
+    },
+    {
+      "user_id": 65,
+      "username": "paper.mill.pro",
+      "burst_start": "2026-08-19T01:07:44.227970+00:00",
+      "burst_end": "2026-08-19T02:23:27.227970+00:00",
+      "n_posts": 34
+    },
+    {
+      "user_id": 66,
+      "username": "seo.boost.hub",
+      "burst_start": "2026-09-11T10:07:44.227970+00:00",
+      "burst_end": "2026-09-11T11:02:54.227970+00:00",
+      "n_posts": 25
+    }
+  ],
+  "topic_spikes": [
+    {
+      "topic": "6g",
+      "start": "2026-07-17T00:00:00+00:00",
+      "end": "2026-07-22T00:00:00+00:00",
+      "extra_searches": 80,
+      "extra_posts": 18
+    },
+    {
+      "topic": "language models",
+      "start": "2026-09-05T00:00:00+00:00",
+      "end": "2026-09-10T00:00:00+00:00",
+      "extra_searches": 80,
+      "extra_posts": 18
+    },
+    {
+      "topic": "intrusion detection",
+      "start": "2026-10-30T00:00:00+00:00",
+      "end": "2026-11-04T00:00:00+00:00",
+      "extra_searches": 80,
+      "extra_posts": 18
+    }
+  ]
+}
