@@ -1,0 +1,12 @@
+{% extends "core/base.html" %}
+{% block title %}New post{% endblock %}
+{% block content %}
+<div class="form-box">
+  <h1>New post</h1>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Publish</button>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "core/base.html" %}
+{% block title %}My library{% endblock %}
+{% block content %}
+<h1>My library</h1>
+<p>
+  <a class="tag" href="{% url 'my_library' %}">All</a>
+  {% for c in collections %}<a class="tag" href="?c={{ c.collection|urlencode }}">{{ c.collection }} ({{ c.n }})</a>{% endfor %}
+</p>
+{% for it in items %}
+<div class="card item">
+  <a href="{% url 'paper_detail' it.id %}"><strong>{{ it.title }}</strong></a>
+  <span class="muted">{{ it.year }}, saved by {{ it.saves }} member{{ it.saves|pluralize }}, collection: {{ it.collection }}</span>
+  {% if it.note %}<p><em>Note: {{ it.note }}</em></p>{% endif %}
+</div>
+{% empty %}
+<p>Nothing saved yet. Open a paper from the <a href="{% url 'university_library' %}">university library</a> and save it.</p>
+{% endfor %}
+{% endblock %}

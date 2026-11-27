@@ -1,0 +1,9 @@
+<form method="post" action="{% url 'toggle_upvote' item_id %}" class="vote">
+  {% csrf_token %}
+  <input type="hidden" name="next" value="{{ request.get_full_path }}#c{{ item_id }}">
+  {% if user.is_authenticated and user.username != author %}
+    <button type="submit" class="{% if voted %}on{% endif %}">&#9650; {{ votes }}</button>
+  {% else %}
+    <span class="muted">&#9650; {{ votes }}</span>
+  {% endif %}
+</form>

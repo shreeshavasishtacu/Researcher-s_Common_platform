@@ -1,0 +1,60 @@
+{% extends "core/base.html" %}
+{% block title %}{{ profile.full_name|default:profile.username }}{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>{{ profile.full_name|default:profile.username }}</h1>
+  <p class="muted">@{{ profile.username }}, {{ profile.role|title }}{% if profile.department %}, {{ profile.department }}{% endif %}, joined {{ profile.created_at|date:"j M Y" }}</p>
+  <p>{{ counts.followers }} followers, {{ counts.following }} following, {{ counts.saved }} saved papers, {{ counts.posts }} posts</p>
+  {% if profile.interests_text %}<p>{{ profile.interests_text }}</p>{% endif %}
+  <div>{% for t in profile.interest_tags %}<span class="tag">{{ t }}</span>{% endfor %}</div>
+  {% if profile.links %}
+  <p>{% for l in profile.links %}<a href="{{ l }}" rel="noopener nofollow" target="_blank">{{ l }}</a><br>{% endfor %}</p>
+  {% endif %}
+  {% if user.is_authenticated %}
+    {% if is_me %}
+      <a class="btn" href="{% url 'profile_edit' %}">Edit profile</a>
+    {% else %}
+      <form method="post" action="{% url 'follow_user' profile.username %}">
+        {% csrf_token %}
+        <button type="submit" class="btn">{% if is_following %}Unfollow{% else %}Follow{% endif %}</button>
+      </form>
+    {% endif %}
+  {% endif %}
+</div>
+
+<div class="card">
+  <h2>Followed topics</h2>
+  {% for t in topics %}
+    <span class="tag">{{ t }}
+      {% if is_me %}
+      <form method="post" action="{% url 'unfollow_topic' %}" class="inline">
+        {% csrf_token %}
+        <input type="hidden" name="topic" value="{{ t }}">
+        <button type="submit" class="x" title="Unfollow">x</button>
+      </form>
+      {% endif %}
+    </span>
+  {% empty %}
+    <span class="muted">None yet.</span>
+  {% endfor %}
+  {% if is_me %}
+  <form method="post" action="{% url 'follow_topic' %}" class="inline-form">
+    {% csrf_token %}
+    <input type="text" name="topic" placeholder="Add a topic, for example 6g" required maxlength="60">
+    <button type="submit" class="btn">Follow topic</button>
+  </form>
+  {% endif %}
+</div>
+
+<h2>Posts</h2>
+{% for p in posts %}
+<div class="card item">
+  <strong>{{ p.title }}</strong>
+  <span class="muted">{{ p.created_at|date:"j M Y" }}</span>
+  <p>{{ p.body|truncatechars:240 }}</p>
+  <div>{% for t in p.tags %}<span class="tag">{{ t }}</span>{% endfor %}</div>
+</div>
+{% empty %}
+<p class="muted">No posts yet.</p>
+{% endfor %}
+{% endblock %}

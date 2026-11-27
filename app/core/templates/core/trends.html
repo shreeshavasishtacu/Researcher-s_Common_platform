@@ -1,0 +1,35 @@
+{% extends "core/base.html" %}
+{% block title %}Trends{% endblock %}
+{% block content %}
+<h1>Trends and alerts</h1>
+
+<div class="card">
+  <h2>Trending topics</h2>
+  <form method="get" class="filters">
+    <label>As of <input type="date" name="as_of" value="{{ used|date:'Y-m-d' }}"></label>
+    <button type="submit">Replay</button>
+  </form>
+  <p class="muted">Posts and searches in the 7 days up to {{ used|date:"j M Y" }}, against what the previous 28 days predicted.</p>
+  {% for t in topics %}
+  <p><span class="tag">{{ t.topic }}</span> {{ t.recent }} this week, expected {{ t.expected }}, <strong>{{ t.ratio|floatformat:1 }}x</strong></p>
+  {% empty %}<p class="muted">Nothing is trending in this window.</p>{% endfor %}
+</div>
+
+<div class="card">
+  <h2>Spike alerts</h2>
+  {% for a in alerts %}
+  <p><span class="tag">{{ a.topic }}</span> {{ a.start_day|date:"j M Y" }} to {{ a.end_day|date:"j M Y" }}, peak {{ a.peak_count }} a day, score {{ a.peak_score }}
+     <a href="?as_of={{ a.end_day|date:'Y-m-d' }}">replay</a></p>
+  {% empty %}<p class="muted">No spikes detected.</p>{% endfor %}
+</div>
+
+{% if user.role == "admin" %}
+<div class="card">
+  <h2>Flagged accounts (admin)</h2>
+  {% for f in flags %}
+  <p><a href="{% url 'member_detail' f.username %}"><strong>{{ f.full_name|default:f.username }}</strong></a>,
+     {{ f.posts }} posts, score {{ f.score|floatformat:2 }}<br><span class="muted">{{ f.reason }}</span></p>
+  {% empty %}<p class="muted">No accounts flagged.</p>{% endfor %}
+</div>
+{% endif %}
+{% endblock %}

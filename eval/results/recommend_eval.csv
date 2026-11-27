@@ -1,0 +1,7 @@
+setting,method,hit_rate_at_10,recall_at_10,ndcg_at_10
+WITH HISTORY (hidden saves),popularity,0.35,0.0652,0.0623
+WITH HISTORY (hidden saves),content-based,0.1333,0.0171,0.0167
+WITH HISTORY (hidden saves),collaborative,0.5667,0.1129,0.1295
+WITH HISTORY (hidden saves),hybrid (RRF),0.5,0.0997,0.0868
+"COLD START (interests only, all saves held out)",popularity (excl. own saves),0.95,0.0794,0.2787
+"COLD START (interests only, all saves held out)",interest-based,0.5667,0.022,0.0879

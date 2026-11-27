@@ -1,0 +1,11 @@
+{% extends "core/base.html" %}
+{% block content %}
+<h1>Welcome</h1>
+<p>A shared place for research at Chanakya University.</p>
+<div class="cards">
+  <div class="card"><div class="num">{{ papers }}</div>papers</div>
+  <div class="card"><div class="num">{{ accounts }}</div>accounts</div>
+  <div class="card"><div class="num">{{ posts }}</div>posts and comments</div>
+  <div class="card"><div class="num">{{ saves }}</div>library saves</div>
+</div>
+{% endblock %}

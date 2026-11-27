@@ -1,0 +1,9 @@
+task,method,tp,fp,fn,precision,recall,delay_days
+spam,baseline: 20 or more posts,6,3,0,0.667,1.0,
+spam,Isolation Forest alone,6,8,0,0.429,1.0,
+spam,Isolation Forest + rule check,6,0,0,1.0,1.0,
+spikes,baseline: day count >= 10,3,0,0,1.0,1.0,0.67
+spikes,"adaptive 4, min 5 per day",3,11,0,0.214,1.0,0.33
+spikes,"adaptive 4, min 8 per day",3,0,0,1.0,1.0,0.67
+spikes,"adaptive 4, min 12 per day",3,0,0,1.0,1.0,1.0
+spikes,"min 8, spam NOT removed",3,13,0,0.188,1.0,0.67

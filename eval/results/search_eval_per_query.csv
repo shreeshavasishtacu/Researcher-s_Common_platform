@@ -1,0 +1,46 @@
+query_id,query,type,relevant_in_pool,method,p_at_5,ndcg_at_8,mrr
+1,MIMO beamforming antenna,exact,13,keyword,1.0,0.9099,1.0
+1,MIMO beamforming antenna,exact,13,semantic,1.0,1.0,1.0
+1,MIMO beamforming antenna,exact,13,hybrid,1.0,1.0,1.0
+2,query optimization relational database,exact,7,keyword,0.4,0.499,1.0
+2,query optimization relational database,exact,7,semantic,0.8,0.8514,1.0
+2,query optimization relational database,exact,7,hybrid,0.8,0.7958,1.0
+3,intrusion detection dataset,exact,5,keyword,0.6,0.6844,1.0
+3,intrusion detection dataset,exact,5,semantic,0.8,0.9896,1.0
+3,intrusion detection dataset,exact,5,hybrid,0.8,0.9747,1.0
+4,protein structure prediction,exact,5,keyword,0.8,0.8304,1.0
+4,protein structure prediction,exact,5,semantic,1.0,1.0,1.0
+4,protein structure prediction,exact,5,hybrid,0.8,0.8688,1.0
+5,wavelet transform denoising,exact,5,keyword,0.4,0.5922,1.0
+5,wavelet transform denoising,exact,5,semantic,1.0,1.0,1.0
+5,wavelet transform denoising,exact,5,hybrid,0.8,0.9747,1.0
+6,software defined networking security,exact,7,keyword,0.6,0.6103,1.0
+6,software defined networking security,exact,7,semantic,1.0,0.8972,1.0
+6,software defined networking security,exact,7,hybrid,0.6,0.5857,1.0
+7,keeping attackers out of computer networks,paraphrase,14,keyword,0.4,0.4306,1.0
+7,keeping attackers out of computer networks,paraphrase,14,semantic,1.0,1.0,1.0
+7,keeping attackers out of computer networks,paraphrase,14,hybrid,1.0,1.0,1.0
+8,teaching computers to recognize objects in pictures,paraphrase,8,keyword,0.0,0.0,0.0
+8,teaching computers to recognize objects in pictures,paraphrase,8,semantic,0.6,0.5104,1.0
+8,teaching computers to recognize objects in pictures,paraphrase,8,hybrid,1.0,0.8359,1.0
+9,storing and analysing very large amounts of data,paraphrase,11,keyword,0.6,0.4974,0.3333
+9,storing and analysing very large amounts of data,paraphrase,11,semantic,1.0,1.0,1.0
+9,storing and analysing very large amounts of data,paraphrase,11,hybrid,1.0,1.0,1.0
+10,making wireless links faster and more reliable,paraphrase,5,keyword,0.0,0.0,0.0
+10,making wireless links faster and more reliable,paraphrase,5,semantic,0.6,0.8123,1.0
+10,making wireless links faster and more reliable,paraphrase,5,hybrid,0.4,0.4138,0.3333
+11,comparing DNA sequences to find evolutionary relationships,paraphrase,6,keyword,0.0,0.0955,0.125
+11,comparing DNA sequences to find evolutionary relationships,paraphrase,6,semantic,0.4,0.4903,0.3333
+11,comparing DNA sequences to find evolutionary relationships,paraphrase,6,hybrid,0.4,0.3894,0.3333
+12,cleaning noise from recorded signals,paraphrase,2,keyword,0.0,0.2044,0.1429
+12,cleaning noise from recorded signals,paraphrase,2,semantic,0.2,0.3869,0.5
+12,cleaning noise from recorded signals,paraphrase,2,hybrid,0.2,0.3066,0.3333
+13,getting machines to reason step by step,paraphrase,1,keyword,0.0,0.0,0.0
+13,getting machines to reason step by step,paraphrase,1,semantic,0.0,0.0,0.0
+13,getting machines to reason step by step,paraphrase,1,hybrid,0.0,0.3155,0.125
+14,running computation close to sensors and devices,paraphrase,9,keyword,1.0,0.9157,1.0
+14,running computation close to sensors and devices,paraphrase,9,semantic,0.2,0.334,0.5
+14,running computation close to sensors and devices,paraphrase,9,hybrid,1.0,1.0,1.0
+15,databases that store connected data,paraphrase,3,keyword,0.0,0.1672,0.1667
+15,databases that store connected data,paraphrase,3,semantic,0.0,0.3236,0.1667
+15,databases that store connected data,paraphrase,3,hybrid,0.2,0.6364,1.0

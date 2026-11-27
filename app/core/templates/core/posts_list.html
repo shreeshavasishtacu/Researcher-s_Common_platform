@@ -1,0 +1,23 @@
+{% extends "core/base.html" %}
+{% block title %}{{ heading }}{% endblock %}
+{% block content %}
+<h1>{{ heading }}</h1>
+{% if fallback %}
+<p class="muted">Your feed is empty, so these are the latest posts. Follow members and topics to personalise it.</p>
+{% endif %}
+{% for p in posts %}
+<div class="card item">
+  <a href="{% url 'post_detail' p.id %}"><strong>{{ p.title }}</strong></a>
+  <span class="muted">by <a href="{% url 'member_detail' p.username %}">{{ p.full_name|default:p.username }}</a>, {{ p.created_at|date:"j M Y" }}, {{ p.votes }} upvote{{ p.votes|pluralize }}, {{ p.comments }} comment{{ p.comments|pluralize }}</span>
+  <p>{{ p.body|truncatechars:220 }}</p>
+  {% if p.paper_title %}<p class="muted">Paper: <a href="{% url 'paper_detail' p.attached_paper_id %}">{{ p.paper_title|truncatechars:90 }}</a></p>{% endif %}
+  <div>{% for t in p.tags %}<a class="tag" href="{% url 'posts_all' %}?tag={{ t|urlencode }}">{{ t }}</a>{% endfor %}</div>
+</div>
+{% empty %}
+<p>No posts to show.</p>
+{% endfor %}
+<div class="pager">
+  {% if page > 1 %}<a href="?page={{ prev }}{% if tag %}&tag={{ tag|urlencode }}{% endif %}">Newer</a>{% else %}<span></span>{% endif %}
+  {% if has_next %}<a href="?page={{ nxt }}{% if tag %}&tag={{ tag|urlencode }}{% endif %}">Older</a>{% endif %}
+</div>
+{% endblock %}

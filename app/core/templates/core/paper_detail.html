@@ -1,0 +1,52 @@
+{% extends "core/base.html" %}
+{% block title %}{{ paper.title }}{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>{{ paper.title }}</h1>
+  <p class="muted">
+    {{ paper.authors|slice:":8"|join:", " }}{% if more_authors %} et al.{% endif %}
+    {% if paper.year %}, {{ paper.year }}{% endif %}
+    {% if paper.venue %}, {{ paper.venue }}{% endif %}
+  </p>
+  <p><strong>{{ saves }}</strong> member{{ saves|pluralize }} saved this.
+     Found in: {{ sources|join:", " }}.</p>
+  {% if paper.abstract %}<p>{{ paper.abstract|linebreaksbr }}</p>{% endif %}
+  <div>{% for t in paper.topics|slice:":8" %}<span class="tag">{{ t }}</span>{% endfor %}</div>
+  <p>
+    {% if paper.doi %}<a href="https://doi.org/{{ paper.doi|urlencode:'/' }}" target="_blank" rel="noopener noreferrer">DOI</a>{% endif %}
+    {% if paper.url|slice:":4" == "http" %} <a href="{{ paper.url }}" target="_blank" rel="noopener noreferrer">Source page</a>{% endif %}
+  </p>
+  {% if user.is_authenticated %}
+  <a class="btn" href="{% url 'post_new' %}?paper={{ paper.id }}">Discuss this paper</a>
+  {% endif %}
+</div>
+
+{% if user.is_authenticated %}
+<form method="post" action="{% url 'paper_save' paper.id %}" class="card">
+  {% csrf_token %}
+  <h3>{% if my_save %}In your library{% else %}Save to your library{% endif %}</h3>
+  <p><strong>Collection</strong><br>
+    <input type="text" name="collection" list="collections" maxlength="60"
+           value="{{ my_save.collection|default:'Unsorted' }}">
+    <datalist id="collections">
+      {% for c in my_collections %}<option value="{{ c }}">{% endfor %}
+    </datalist></p>
+  <p><strong>Private note</strong> <span class="muted">(only you can see this)</span><br>
+    <textarea name="note" rows="3" maxlength="2000">{{ my_save.note|default:'' }}</textarea></p>
+  <button type="submit" name="action" value="save" class="btn">{% if my_save %}Update{% else %}Save{% endif %}</button>
+  {% if my_save %}<button type="submit" name="action" value="remove" class="btn">Remove</button>{% endif %}
+</form>
+{% else %}
+<p class="muted"><a href="{% url 'login' %}?next={{ request.path }}">Log in</a> to save this paper.</p>
+{% endif %}
+
+<h2>Discussions about this paper</h2>
+{% for p in posts %}
+<div class="card item">
+  <a href="{% url 'post_detail' p.id %}"><strong>{{ p.title }}</strong></a>
+  <span class="muted">by {{ p.full_name|default:p.username }}, {{ p.created_at|date:"j M Y" }}</span>
+</div>
+{% empty %}
+<p class="muted">No posts yet.</p>
+{% endfor %}
+{% endblock %}

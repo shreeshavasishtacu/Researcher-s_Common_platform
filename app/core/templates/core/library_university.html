@@ -1,0 +1,23 @@
+{% extends "core/base.html" %}
+{% block title %}University library{% endblock %}
+{% block content %}
+<h1>University library</h1>
+<p class="muted">Every paper saved by a member, most saved first.</p>
+<form method="get" class="filters">
+  <input type="text" name="q" value="{{ q }}" placeholder="Filter by title">
+  <button type="submit">Filter</button>
+</form>
+{% for it in items %}
+<div class="card item">
+  <a href="{% url 'paper_detail' it.id %}"><strong>{{ it.title }}</strong></a>
+  <span class="muted">{{ it.year }}, saved by {{ it.saves }} member{{ it.saves|pluralize }}</span>
+  <div class="muted">{{ it.authors|slice:":4"|join:", " }}</div>
+</div>
+{% empty %}
+<p>No saved papers match.</p>
+{% endfor %}
+<div class="pager">
+  {% if page > 1 %}<a href="?page={{ prev }}{% if q %}&q={{ q|urlencode }}{% endif %}">Previous</a>{% else %}<span></span>{% endif %}
+  {% if has_next %}<a href="?page={{ nxt }}{% if q %}&q={{ q|urlencode }}{% endif %}">Next</a>{% endif %}
+</div>
+{% endblock %}
