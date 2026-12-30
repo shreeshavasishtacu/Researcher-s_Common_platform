@@ -1,0 +1,24 @@
+{% extends "core/base.html" %}
+{% block title %}Research assistant{% endblock %}
+{% block content %}
+<h1>Research assistant</h1>
+<form method="get" class="searchbox">
+  <input type="text" name="q" value="{{ q }}" placeholder="Ask a question, for example: how can attacks on software defined networks be detected?" maxlength="300" autofocus>
+  <button type="submit" class="btn">Ask</button>
+</form>
+{% if q %}
+<div class="card">
+  <h2>Answer</h2>
+  <p>{{ answer|linebreaksbr }}</p>
+  <p class="muted">Mode: {{ mode }}{% if note %}. {{ note }}{% endif %}</p>
+</div>
+<h2>Retrieved passages</h2>
+{% for p in passages %}
+<div class="card item" id="p{{ p.n }}">
+  <strong>[{{ p.n }}]</strong> <a href="{% url 'paper_detail' p.paper_id %}">{{ p.title }}</a>
+  <span class="muted">{{ p.year }}, similarity {{ p.score|floatformat:2 }}</span>
+  <p>{{ p.text }}</p>
+</div>
+{% empty %}<p class="muted">Nothing was retrieved.</p>{% endfor %}
+{% endif %}
+{% endblock %}

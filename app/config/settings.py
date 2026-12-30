@@ -65,3 +65,5 @@ LANGUAGE_CODE = "en-us"
 TIME_ZONE = "Asia/Kolkata"
 USE_TZ = True
 STATIC_URL = "static/"
+DASHBOARD_URL = os.environ.get("DASHBOARD_URL", "http://localhost:8501")
+ADMIN_PATH = os.environ.get("ADMIN_PATH", "manage").strip("/") or "manage"

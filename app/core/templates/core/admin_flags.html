@@ -1,0 +1,19 @@
+{% extends "core/base.html" %}
+{% block title %}Flags{% endblock %}
+{% block content %}
+<h1>Flagged accounts</h1>
+{% include "core/_admin_nav.html" %}
+<form method="post" action="{% url 'admin_run_monitor' %}">
+  {% csrf_token %}
+  <button class="btn">Run monitoring now</button>
+  <span class="muted">Re-detects spam accounts and spike alerts from current activity. Dismissed flags will return if the account still looks like spam.</span>
+</form>
+{% for f in flags %}
+<div class="card">
+  <strong>{{ f.full_name|default:f.username }}</strong> <span class="muted">@{{ f.username }}, {{ f.posts }} post{{ f.posts|pluralize }}, score {{ f.score|floatformat:2 }}{% if not f.is_active %}, inactive{% endif %}</span>
+  <p class="muted">{{ f.reason }}</p>
+  <form method="post" action="{% url 'admin_flag_action' f.id %}" class="inline">{% csrf_token %}<input type="hidden" name="action" value="dismiss"><button class="btn small">Dismiss flag</button></form>
+  <form method="post" action="{% url 'admin_flag_action' f.id %}" class="inline" onsubmit="return confirm('Deactivate this account and remove its posts?');">{% csrf_token %}<input type="hidden" name="action" value="remove"><button class="btn small">Deactivate and remove posts</button></form>
+</div>
+{% empty %}<p class="muted">No flagged accounts.</p>{% endfor %}
+{% endblock %}

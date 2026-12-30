@@ -3,16 +3,40 @@
 {% block content %}
 <h1>My library</h1>
 <p>
-  <a class="tag" href="{% url 'my_library' %}">All</a>
-  {% for c in collections %}<a class="tag" href="?c={{ c.collection|urlencode }}">{{ c.collection }} ({{ c.n }})</a>{% endfor %}
+  <a class="entity-pill" href="{% url 'my_library' %}">All</a>
+  {% for c in collections %}<a class="entity-pill" href="?c={{ c.collection|urlencode }}">{{ c.collection }} ({{ c.n }})</a>{% endfor %}
 </p>
 {% for it in items %}
-<div class="card item">
-  <a href="{% url 'paper_detail' it.id %}"><strong>{{ it.title }}</strong></a>
-  <span class="muted">{{ it.year }}, saved by {{ it.saves }} member{{ it.saves|pluralize }}, collection: {{ it.collection }}</span>
-  {% if it.note %}<p><em>Note: {{ it.note }}</em></p>{% endif %}
-</div>
+<article class="paper-card">
+  <h2 class="paper-title"><a href="{% url 'paper_detail' it.id %}">{{ it.title }}</a></h2>
+  {% if it.authors %}
+  <div class="paper-authors">{{ it.authors|slice:":5"|join:", " }}{% if it.more_authors %} et al.{% endif %}</div>
+  {% endif %}
+  <div class="paper-meta">
+    {% if it.year %}<span><strong>{{ it.year }}</strong></span>{% endif %}
+    {% if it.venue %}<span>{{ it.venue }}</span>{% endif %}
+    <span>Saved by {{ it.saves }} member{{ it.saves|pluralize }}</span>
+    <span class="meta-pill">Collection: {{ it.collection }}</span>
+    {% if it.doi %}<span class="meta-pill">DOI: {{ it.doi }}</span>{% endif %}
+  </div>
+  {% if it.note %}<p class="muted" style="margin:6px 0;"><em>Note: {{ it.note }}</em></p>{% endif %}
+  {% if it.abstract %}
+  <details>
+    <summary>Abstract</summary>
+    <p class="paper-abstract">{{ it.abstract }}</p>
+  </details>
+  {% endif %}
+  <div class="paper-actions">
+    <a class="btn small" href="{% url 'paper_detail' it.id %}">Read Paper</a>
+    {% if it.pdf_url %}
+    <a class="btn subtle small" href="{% url 'paper_detail' it.id %}?view=pdf#pdf-viewer">View PDF</a>
+    {% endif %}
+    {% if it.source_url %}
+    <a class="btn secondary small" href="{{ it.source_url }}" target="_blank" rel="noopener noreferrer">View at Source</a>
+    {% endif %}
+  </div>
+</article>
 {% empty %}
-<p>Nothing saved yet. Open a paper from the <a href="{% url 'university_library' %}">university library</a> and save it.</p>
+<div class="empty-state">Nothing saved yet. Open a paper from the <a href="{% url 'university_library' %}">university library</a> and save it.</div>
 {% endfor %}
 {% endblock %}

@@ -2,22 +2,52 @@
 {% block title %}University library{% endblock %}
 {% block content %}
 <h1>University library</h1>
-<p class="muted">Every paper saved by a member, most saved first.</p>
+<p class="muted">Academic papers saved by Chanakya University members, ordered by saves.</p>
 <form method="get" class="filters">
   <input type="text" name="q" value="{{ q }}" placeholder="Filter by title">
   <button type="submit">Filter</button>
+  {% if q %}<a class="btn secondary" href="{% url 'university_library' %}">Clear</a>{% endif %}
 </form>
 {% for it in items %}
-<div class="card item">
-  <a href="{% url 'paper_detail' it.id %}"><strong>{{ it.title }}</strong></a>
-  <span class="muted">{{ it.year }}, saved by {{ it.saves }} member{{ it.saves|pluralize }}</span>
-  <div class="muted">{{ it.authors|slice:":4"|join:", " }}</div>
-</div>
+<article class="paper-card">
+  <h2 class="paper-title"><a href="{% url 'paper_detail' it.id %}">{{ it.title }}</a></h2>
+  {% if it.authors %}
+  <div class="paper-authors">{{ it.authors|slice:":5"|join:", " }}{% if it.more_authors %} et al.{% endif %}</div>
+  {% endif %}
+  <div class="paper-meta">
+    {% if it.year %}<span><strong>{{ it.year }}</strong></span>{% endif %}
+    {% if it.venue %}<span>{{ it.venue }}</span>{% endif %}
+    <span>Saved by {{ it.saves }} member{{ it.saves|pluralize }}</span>
+    {% if it.sources %}<span class="meta-pill">{{ it.sources|join:", " }}</span>{% endif %}
+    {% if it.doi %}<span class="meta-pill">DOI: {{ it.doi }}</span>{% endif %}
+    {% if it.openalex_short %}<span class="meta-pill">OpenAlex: {{ it.openalex_short }}</span>{% endif %}
+  </div>
+  {% if it.topics %}
+  <div>{% for t in it.topics|slice:":4" %}<span class="tag">{{ t }}</span>{% endfor %}</div>
+  {% endif %}
+  {% if it.abstract %}
+  <details>
+    <summary>Abstract</summary>
+    <p class="paper-abstract">{{ it.abstract }}</p>
+  </details>
+  {% endif %}
+  <div class="paper-actions">
+    <a class="btn small" href="{% url 'paper_detail' it.id %}">Read Paper</a>
+    {% if it.pdf_url %}
+    <a class="btn subtle small" href="{% url 'paper_detail' it.id %}?view=pdf#pdf-viewer">View PDF</a>
+    {% endif %}
+    {% if it.source_url %}
+    <a class="btn secondary small" href="{{ it.source_url }}" target="_blank" rel="noopener noreferrer">View at Source</a>
+    {% elif not it.pdf_url %}
+    <span class="muted">Metadata &amp; abstract only</span>
+    {% endif %}
+  </div>
+</article>
 {% empty %}
-<p>No saved papers match.</p>
+<div class="empty-state">No saved papers match your filter.</div>
 {% endfor %}
 <div class="pager">
-  {% if page > 1 %}<a href="?page={{ prev }}{% if q %}&q={{ q|urlencode }}{% endif %}">Previous</a>{% else %}<span></span>{% endif %}
-  {% if has_next %}<a href="?page={{ nxt }}{% if q %}&q={{ q|urlencode }}{% endif %}">Next</a>{% endif %}
+  {% if page > 1 %}<a href="?page={{ prev }}{% if q %}&q={{ q|urlencode }}{% endif %}">&larr; Previous</a>{% else %}<span></span>{% endif %}
+  {% if has_next %}<a href="?page={{ nxt }}{% if q %}&q={{ q|urlencode }}{% endif %}">Next &rarr;</a>{% endif %}
 </div>
 {% endblock %}

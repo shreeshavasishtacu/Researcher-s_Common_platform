@@ -1,0 +1,14 @@
+{% extends "core/base.html" %}
+{% block title %}Administrator sign in{% endblock %}
+{% block content %}
+<div class="form-box">
+  <h1>Administrator sign in</h1>
+  <p class="muted">For platform administrators only.</p>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <input type="hidden" name="next" value="{{ next }}">
+    <button type="submit">Sign in</button>
+  </form>
+</div>
+{% endblock %}

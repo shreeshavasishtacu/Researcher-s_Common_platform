@@ -35,7 +35,7 @@
     <h2>Members working in this area ({{ people|length }})</h2>
     {% for u in people %}
     <div class="row">
-      <a href="{% url 'member_detail' u.username %}"><strong>{{ u.full_name|default:u.username }}</strong></a>
+      <a class="member-link" href="{% url 'member_detail' u.username %}">{{ u.full_name|default:u.username }}</a>
       <span class="muted">{{ u.role|title }}, {{ u.department }}</span>
       <div class="muted">
         {% if u.hits %}{{ u.hits }} interest match{{ u.hits|pluralize:"es" }}{% endif %}{% if u.hits and u.saved_n %}, {% endif %}{% if u.saved_n %}saved {{ u.saved_n }} related paper{{ u.saved_n|pluralize }}{% endif %}

@@ -8,7 +8,7 @@
 {% for p in posts %}
 <div class="card item">
   <a href="{% url 'post_detail' p.id %}"><strong>{{ p.title }}</strong></a>
-  <span class="muted">by <a href="{% url 'member_detail' p.username %}">{{ p.full_name|default:p.username }}</a>, {{ p.created_at|date:"j M Y" }}, {{ p.votes }} upvote{{ p.votes|pluralize }}, {{ p.comments }} comment{{ p.comments|pluralize }}</span>
+  <span class="muted">by <a class="member-link" href="{% url 'member_detail' p.username %}">{{ p.full_name|default:p.username }}</a>, {{ p.created_at|date:"j M Y" }}, {{ p.votes }} upvote{{ p.votes|pluralize }}, {{ p.comments }} comment{{ p.comments|pluralize }}</span>
   <p>{{ p.body|truncatechars:220 }}</p>
   {% if p.paper_title %}<p class="muted">Paper: <a href="{% url 'paper_detail' p.attached_paper_id %}">{{ p.paper_title|truncatechars:90 }}</a></p>{% endif %}
   <div>{% for t in p.tags %}<a class="tag" href="{% url 'posts_all' %}?tag={{ t|urlencode }}">{{ t }}</a>{% endfor %}</div>

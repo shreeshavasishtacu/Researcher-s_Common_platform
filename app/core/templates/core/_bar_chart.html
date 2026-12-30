@@ -1,0 +1,56 @@
+{% if c %}
+  {% if c.legend|length > 1 %}
+  <div class="legend">{% for l in c.legend %}<span><i class="{{ l.css }}"></i>{{ l.label }}</span>{% endfor %}</div>
+  {% endif %}
+  {% if c.kind == "vbar" %}
+  <svg class="chart" viewBox="0 0 {{ c.w }} {{ c.h }}" role="img" aria-label="{{ title|default:'Bar chart' }}">
+    {% for g in c.grid %}
+      <line class="gridline" x1="{{ c.left }}" y1="{{ g.y }}" x2="{{ c.right }}" y2="{{ g.y }}"/>
+      <text x="{{ c.left|add:'-6' }}" y="{{ g.y|add:'4' }}" text-anchor="end">{{ g.val }}</text>
+    {% endfor %}
+    <line class="axis" x1="{{ c.left }}" y1="{{ c.ptop }}" x2="{{ c.left }}" y2="{{ c.base }}"/>
+    <line class="axis" x1="{{ c.left }}" y1="{{ c.base }}" x2="{{ c.right }}" y2="{{ c.base }}"/>
+    {% for grp in c.groups %}
+      {% for b in grp.bars %}
+      <rect class="{{ b.css }}" x="{{ b.x }}" y="{{ b.y }}" width="{{ b.w }}" height="{{ b.h }}" rx="2">
+        <title>{{ b.title }}</title>
+      </rect>
+      {% endfor %}
+      <text x="{{ grp.cx }}" y="{{ c.base|add:'16' }}" text-anchor="middle">
+        <title>{{ grp.full }}</title>{{ grp.label }}
+      </text>
+    {% endfor %}
+    {% if c.y_title %}
+      <text class="axis-title" x="14" y="{{ c.y_mid }}" text-anchor="middle" transform="rotate(-90 14 {{ c.y_mid }})">{{ c.y_title }}</text>
+    {% endif %}
+    {% if c.x_title %}
+      <text class="axis-title" x="{{ c.x_mid }}" y="{{ c.h|add:'-10' }}" text-anchor="middle">{{ c.x_title }}</text>
+    {% endif %}
+  </svg>
+  {% else %}
+  <svg class="chart" viewBox="0 0 {{ c.w }} {{ c.h }}" role="img" aria-label="{{ title|default:'Horizontal bar chart' }}">
+    {% for g in c.grid %}
+      <line class="gridline" x1="{{ g.x }}" y1="{{ c.ptop }}" x2="{{ g.x }}" y2="{{ c.base }}"/>
+      <text x="{{ g.x }}" y="{{ c.base|add:'15' }}" text-anchor="middle">{{ g.val }}</text>
+    {% endfor %}
+    <line class="axis" x1="{{ c.left }}" y1="{{ c.ptop }}" x2="{{ c.left }}" y2="{{ c.base }}"/>
+    <line class="axis" x1="{{ c.left }}" y1="{{ c.base }}" x2="{{ c.right }}" y2="{{ c.base }}"/>
+    {% for r in c.rows %}
+      <text x="{{ c.left|add:'-8' }}" y="{{ r.label_y }}" text-anchor="end">
+        <title>{{ r.full }}</title>{{ r.label }}
+      </text>
+      {% for b in r.items %}
+        <rect class="{{ b.css }}" x="{{ b.x }}" y="{{ b.y }}" width="{{ b.w }}" height="{{ b.h }}" rx="2">
+          <title>{{ b.title }}</title>
+        </rect>
+        <text class="val-label" x="{{ b.val_x }}" y="{{ b.val_y }}">{{ b.val }}</text>
+      {% endfor %}
+    {% endfor %}
+    {% if c.x_title %}
+      <text class="axis-title" x="{{ c.x_mid }}" y="{{ c.h|add:'-6' }}" text-anchor="middle">{{ c.x_title }}</text>
+    {% endif %}
+  </svg>
+  {% endif %}
+{% else %}
+  <div class="empty-state">No data available for this visualization yet.</div>
+{% endif %}

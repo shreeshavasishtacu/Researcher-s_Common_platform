@@ -1,0 +1,212 @@
+{% extends "core/base.html" %}
+{% block title %}Analytics{% endblock %}
+{% block content %}
+<h1>Analytics</h1>
+{% include "core/_admin_nav.html" %}
+
+<div class="cards">
+  <div class="card"><div class="num">{{ live.members }}</div>members (live)</div>
+  <div class="card"><div class="num">{{ live.posts }}</div>posts and comments (live)</div>
+  <div class="card"><div class="num">{{ live.saves }}</div>library saves (live)</div>
+  <div class="card"><div class="num">{{ live.events_24h }}</div>events in the last 24 hours (live)</div>
+</div>
+
+<form method="post" action="{% url 'admin_analytics_refresh' %}" class="refresh" onsubmit="showAnalyticsLoading('Refreshing analytics warehouse...')">
+  {% csrf_token %}
+  <input type="hidden" name="next" value="{{ request.get_full_path }}">
+  <span class="muted">{% if built %}Charts built from the live database at {{ built|date:"j M, H:i" }}, refreshed automatically every {{ max_age_min }} minutes. {% endif %}The warehouse holds {{ held.activity }} activity rows and {{ held.posts }} post rows.</span>
+  <button class="btn small">Refresh now</button>
+</form>
+
+<div id="analytics-loading" class="loading-banner" role="status" aria-live="polite">Loading analytics view&hellip;</div>
+
+{% if analytics_error %}
+<div class="flash error">{{ analytics_error }}</div>
+{% endif %}
+
+<div class="tabs" role="tablist" aria-label="Analytics views">
+  {% for key, label in tabs %}
+  <a class="{% if key == view %}on{% endif %}" href="?view={{ key }}" onclick="showAnalyticsLoading('Loading {{ label|escapejs }}...')">{{ label }}</a>
+  {% endfor %}
+</div>
+
+{% if not analytics_error %}
+{% if view == "overview" %}
+  <div class="chart-card">
+    <h2>Weekly engagement over time</h2>
+    <p class="chart-sub">Paper views, library saves, posts, and comments per week across the platform.</p>
+    {% if data.chart %}
+    <div class="legend">{% for k in data.kinds %}<span><i class="sw-{{ k }}"></i>{{ k|title }}</span>{% endfor %}</div>
+    <svg class="chart" viewBox="0 0 {{ data.chart.w }} {{ data.chart.h }}" role="img" aria-label="Weekly engagement">
+      {% for g in data.chart.grid %}
+        <line class="gridline" x1="{{ data.chart.left }}" y1="{{ g.y }}" x2="{{ data.chart.right }}" y2="{{ g.y }}"/>
+        <text x="{{ data.chart.left|add:'-6' }}" y="{{ g.y|add:'4' }}" text-anchor="end">{{ g.val }}</text>
+      {% endfor %}
+      <line class="axis" x1="{{ data.chart.left }}" y1="{{ data.chart.ptop }}" x2="{{ data.chart.left }}" y2="{{ data.chart.base }}"/>
+      <line class="axis" x1="{{ data.chart.left }}" y1="{{ data.chart.base }}" x2="{{ data.chart.right }}" y2="{{ data.chart.base }}"/>
+      {% for s in data.chart.series %}
+        <polyline class="l-{{ s.kind }}" points="{{ s.points }}" fill="none" stroke-width="2.2"/>
+        {% for d in s.dots %}
+          <circle class="p-{{ s.kind }}" cx="{{ d.x }}" cy="{{ d.y }}" r="2.8">
+            <title>{{ s.kind|title }} ({{ d.week }}): {{ d.val }}</title>
+          </circle>
+        {% endfor %}
+      {% endfor %}
+      {% for l in data.chart.labels %}<text x="{{ l.x }}" y="{{ l.y }}" text-anchor="middle">{{ l.text }}</text>{% endfor %}
+      <text class="axis-title" x="14" y="{{ data.chart.y_mid }}" text-anchor="middle" transform="rotate(-90 14 {{ data.chart.y_mid }})">Events</text>
+      <text class="axis-title" x="{{ data.chart.x_mid }}" y="{{ data.chart.h|add:'-6' }}" text-anchor="middle">Week</text>
+    </svg>
+    <p class="muted" style="margin:8px 0 0;">Hover over points to inspect weekly counts. Partial first and last weeks may appear lower.</p>
+    {% else %}
+    <div class="empty-state">No engagement activity recorded yet.</div>
+    {% endif %}
+  </div>
+
+  <div class="chart-grid">
+    <div class="chart-card">
+      <h2>Research activity by department</h2>
+      <p class="chart-sub">Total paper views, saves, and posts grouped by member department.</p>
+      {% include "core/_bar_chart.html" with c=data.dept_chart title="Research activity by department" %}
+    </div>
+    <div class="chart-card">
+      <h2>Member engagement by role</h2>
+      <p class="chart-sub">Activity breakdown across student, faculty, and researcher accounts.</p>
+      {% include "core/_bar_chart.html" with c=data.role_chart title="Member engagement by role" %}
+    </div>
+  </div>
+
+{% elif view == "topics" %}
+  <form method="get" class="filters" onsubmit="showAnalyticsLoading('Filtering topic analytics...')">
+    <input type="hidden" name="view" value="topics">
+    <select name="dept"><option value="">All departments</option>
+      {% for d in data.departments %}<option value="{{ d }}" {% if d == data.dept %}selected{% endif %}>{{ d }}</option>{% endfor %}
+    </select>
+    <button type="submit">Filter</button>
+    {% if data.dept %}<a class="btn secondary" href="?view=topics">All departments</a>{% endif %}
+  </form>
+
+  <div class="chart-grid">
+    <div class="chart-card">
+      <h2>Saves by research topic{% if data.dept %} ({{ data.dept }}){% endif %}</h2>
+      <p class="chart-sub">Total saved papers grouped by research area.</p>
+      {% include "core/_bar_chart.html" with c=data.topic_chart title="Saves by research topic" %}
+    </div>
+    <div class="chart-card">
+      <h2>Saves across departments</h2>
+      <p class="chart-sub">University-wide paper saves per department.</p>
+      {% include "core/_bar_chart.html" with c=data.dept_chart title="Saves across departments" %}
+    </div>
+  </div>
+
+  <div class="chart-card">
+    <h2>Saves per month by research topic</h2>
+    <p class="chart-sub">Monthly distribution of saved papers across research areas.</p>
+    {% include "core/_heat.html" with m=data.by_month %}
+  </div>
+  <div class="chart-card">
+    <h2>Saves by department and topic</h2>
+    <p class="chart-sub">Cross-tabulation of department activity against paper research areas.</p>
+    {% include "core/_heat.html" with m=data.by_dept %}
+  </div>
+
+{% elif view == "collab" %}
+  <p class="tabs">
+    <a class="{% if data.kind == 'comments' %}on{% endif %}" href="?view=collab&kind=comments" onclick="showAnalyticsLoading('Loading comment collaborations...')">Comments</a>
+    <a class="{% if data.kind == 'follows' %}on{% endif %}" href="?view=collab&kind=follows" onclick="showAnalyticsLoading('Loading follow collaborations...')">Follows</a>
+  </p>
+  <div class="card"><div class="num">{{ data.cross_pct }}%</div>of {{ data.kind }} cross department lines ({{ data.total }} in total)</div>
+
+  <div class="chart-grid">
+    <div class="chart-card">
+      <h2>Cross-department vs within-department {{ data.kind }}</h2>
+      <p class="chart-sub">Share of interactions bridging different academic departments.</p>
+      {% include "core/_bar_chart.html" with c=data.split_chart title="Cross-department vs within-department" %}
+    </div>
+    <div class="chart-card">
+      <h2>Top cross-department collaboration pairs</h2>
+      <p class="chart-sub">Most active source-to-target department links.</p>
+      {% include "core/_bar_chart.html" with c=data.pairs_chart title="Top cross-department collaboration pairs" %}
+    </div>
+  </div>
+
+  <div class="chart-card">
+    <h2>Department interaction matrix ({{ data.kind }})</h2>
+    <p class="chart-sub">Rows are the department that acted; columns are the department it was directed at.</p>
+    {% include "core/_heat.html" with m=data.matrix %}
+  </div>
+
+{% elif view == "papers" %}
+  <div class="chart-card">
+    <h2>Most saved papers (top 10)</h2>
+    <p class="chart-sub">Distinct Chanakya University members who saved each paper.</p>
+    {% include "core/_bar_chart.html" with c=data.saved_chart title="Most saved papers" %}
+  </div>
+  <table class="table"><tr><th>Paper</th><th>Topic</th><th>Members</th></tr>
+  {% for p in data.saved %}<tr><td><a class="entity-pill" href="{% url 'paper_detail' p.paper_id %}">{{ p.title }}</a></td><td>{{ p.area }}</td><td>{{ p.members }}</td></tr>
+  {% empty %}<tr><td colspan="3">No saves yet.</td></tr>{% endfor %}</table>
+
+  <div class="chart-card">
+    <h2>Most discussed papers (top 10)</h2>
+    <p class="chart-sub">Posts and comments attached to papers in the university library.</p>
+    {% include "core/_bar_chart.html" with c=data.discussed_chart title="Most discussed papers" %}
+  </div>
+  <table class="table"><tr><th>Paper</th><th>Topic</th><th>Posts</th><th>Comments</th></tr>
+  {% for p in data.discussed %}<tr><td><a class="entity-pill" href="{% url 'paper_detail' p.paper_id %}">{{ p.title }}</a></td><td>{{ p.area }}</td><td>{{ p.posts }}</td><td>{{ p.comments }}</td></tr>
+  {% empty %}<tr><td colspan="4">No discussions yet.</td></tr>{% endfor %}</table>
+
+{% else %}
+  <div class="drill-crumbs">
+    <a class="entity-pill" href="?view=drill">University</a>
+    {% if data.dept %}
+      <span class="muted">&rsaquo;</span>
+      <a class="entity-pill" href="?view=drill&dept={{ data.dept|urlencode }}">{{ data.dept }}</a>
+    {% endif %}
+    {% if data.topic %}
+      <span class="muted">&rsaquo;</span>
+      <span class="role-pill">{{ data.topic }}</span>
+    {% endif %}
+  </div>
+
+  <div class="chart-card">
+    <h2>University: activity by department</h2>
+    <p class="chart-sub">Select a department row below to drill down into its research topics.</p>
+    {% include "core/_bar_chart.html" with c=data.level1_chart title="University activity by department" %}
+  </div>
+  <table class="table"><tr><th>Department</th><th>Members</th><th>Saves</th><th>Views</th></tr>
+  {% for r in data.level1 %}<tr><td><a class="entity-pill" href="?view=drill&dept={{ r.department|urlencode }}">{{ r.department }}</a></td><td>{{ r.members }}</td><td>{{ r.saves }}</td><td>{{ r.views }}</td></tr>
+  {% empty %}<tr><td colspan="4">No department data yet.</td></tr>{% endfor %}</table>
+
+  {% if data.dept %}
+  <div class="chart-card">
+    <h2>{{ data.dept }}: research topics</h2>
+    <p class="chart-sub">Select a topic row below to drill down to individual members.</p>
+    {% include "core/_bar_chart.html" with c=data.level2_chart title="Department topics" %}
+  </div>
+  <table class="table"><tr><th>Topic</th><th>Saves</th><th>Views</th></tr>
+  {% for r in data.level2 %}<tr><td><a class="entity-pill" href="?view=drill&dept={{ data.dept|urlencode }}&topic={{ r.topic|urlencode }}">{{ r.topic }}</a></td><td>{{ r.saves }}</td><td>{{ r.views }}</td></tr>
+  {% empty %}<tr><td colspan="3">No topic activity in this department yet.</td></tr>{% endfor %}</table>
+  {% endif %}
+
+  {% if data.topic %}
+  <div class="chart-card">
+    <h2>{{ data.dept }} &rsaquo; {{ data.topic }}: member activity</h2>
+    <p class="chart-sub">Top active members in this department and research area.</p>
+    {% include "core/_bar_chart.html" with c=data.level3_chart title="Member activity" %}
+  </div>
+  <table class="table"><tr><th>Member</th><th>Role</th><th>Saves</th><th>Views</th><th>Posts</th></tr>
+  {% for r in data.level3 %}<tr><td><a class="member-link" href="{% url 'member_detail' r.username %}">{{ r.full_name }}</a></td><td><span class="role-pill">{{ r.role }}</span></td><td>{{ r.saves }}</td><td>{{ r.views }}</td><td>{{ r.posts }}</td></tr>
+  {% empty %}<tr><td colspan="5">No members found.</td></tr>{% endfor %}</table>
+  {% endif %}
+{% endif %}
+{% endif %}
+
+<script>
+  function showAnalyticsLoading(msg) {
+    var el = document.getElementById("analytics-loading");
+    if (el) {
+      el.textContent = msg || "Loading analytics...";
+      el.classList.add("on");
+    }
+  }
+</script>
+{% endblock %}

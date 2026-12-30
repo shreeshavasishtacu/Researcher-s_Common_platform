@@ -1,0 +1,42 @@
+{% extends "core/base.html" %}
+{% block title %}Accounts{% endblock %}
+{% block content %}
+<h1>Accounts</h1>
+{% include "core/_admin_nav.html" %}
+<form method="get" class="filters">
+  <input type="text" name="q" value="{{ q }}" placeholder="Search name, username or email">
+  <select name="role">
+    <option value="">All roles</option>
+    {% for r in roles %}<option value="{{ r }}" {% if r == role %}selected{% endif %}>{{ r }}</option>{% endfor %}
+  </select>
+  <button type="submit">Filter</button>
+</form>
+<table class="table">
+  <tr><th>Account</th><th>Role</th><th>Status</th><th>Posts</th><th>Actions</th></tr>
+  {% for u in users %}
+  <tr>
+    <td><a class="member-link" href="{% url 'member_detail' u.username %}">{{ u.full_name|default:u.username }}</a>
+        <div class="muted">@{{ u.username }}, {{ u.email }}{% if u.department %}, {{ u.department }}{% endif %}</div></td>
+    <td><span class="role-pill">{{ u.role }}</span></td>
+    <td>{% if u.is_active %}active{% else %}<span class="badge down">inactive</span>{% endif %}
+        {% if u.flagged %}<span class="badge down">flagged</span>{% endif %}
+        {% if u.is_synthetic %}<span class="muted">synthetic</span>{% endif %}</td>
+    <td>{{ u.posts }}</td>
+    <td class="actions">
+      <form method="post" action="{% url 'admin_user_action' u.id %}" class="inline">
+        {% csrf_token %}<input type="hidden" name="action" value="{% if u.is_active %}deactivate{% else %}activate{% endif %}">
+        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+        <button class="btn small">{% if u.is_active %}Deactivate{% else %}Reactivate{% endif %}</button>
+      </form>
+      {% if u.posts %}
+      <form method="post" action="{% url 'admin_user_action' u.id %}" class="inline" onsubmit="return confirm('Remove all posts and comments by this account?');">
+        {% csrf_token %}<input type="hidden" name="action" value="remove_posts">
+        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+        <button class="btn small">Remove posts</button>
+      </form>
+      {% endif %}
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

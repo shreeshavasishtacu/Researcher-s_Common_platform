@@ -3,7 +3,7 @@
 {% block content %}
 <div class="card">
   <h1>{{ post.title }}</h1>
-  <p class="muted">by <a href="{% url 'member_detail' post.username %}">{{ post.full_name|default:post.username }}</a>, {{ post.created_at|date:"j M Y, H:i" }}</p>
+  <p class="muted">by <a class="member-link" href="{% url 'member_detail' post.username %}">{{ post.full_name|default:post.username }}</a>, {{ post.created_at|date:"j M Y, H:i" }}</p>
   <p>{{ post.body|linebreaksbr }}</p>
    {% if post.paper_title %}<p class="muted">Attached paper: <a href="{% url 'paper_detail' post.attached_paper_id %}">{{ post.paper_title }}</a></p>{% endif %}
   <div>{% for t in post.tags %}<a class="tag" href="{% url 'posts_all' %}?tag={{ t|urlencode }}">{{ t }}</a>{% endfor %}</div>
@@ -23,7 +23,7 @@
 
 {% for c in thread %}
 <div class="comment level{{ c.level }}" id="c{{ c.id }}">
-  <strong><a href="{% url 'member_detail' c.username %}">{{ c.full_name|default:c.username }}</a></strong>
+  <a class="member-link" href="{% url 'member_detail' c.username %}">{{ c.full_name|default:c.username }}</a>
   <span class="muted">{{ c.created_at|date:"j M Y, H:i" }}</span>
   <div>{{ c.body|linebreaksbr }}</div>
   {% include "core/_vote.html" with item_id=c.id votes=c.votes voted=c.voted author=c.username %}

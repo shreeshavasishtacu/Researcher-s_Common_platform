@@ -1,0 +1,22 @@
+{% extends "core/base.html" %}
+{% block title %}Content{% endblock %}
+{% block content %}
+<h1>Content</h1>
+{% include "core/_admin_nav.html" %}
+<form method="get" class="filters">
+  <input type="text" name="q" value="{{ q }}" placeholder="Search text, title or username">
+  <button type="submit">Search</button>
+</form>
+{% for p in posts %}
+<div class="card item">
+  <span class="badge {% if p.parent_id %}flat{% else %}new{% endif %}">{% if p.parent_id %}comment{% else %}post{% endif %}</span>
+  {% if p.title %}<strong>{{ p.title }}</strong>{% endif %}
+  <span class="muted">by @{{ p.username }}, {{ p.created_at|date:"j M Y, H:i" }}</span>
+  <p>{{ p.body|truncatechars:240 }}</p>
+  <form method="post" action="{% url 'admin_post_delete' p.id %}" class="inline" onsubmit="return confirm('Delete this and everything under it?');">
+    {% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
+    <button class="btn small">Delete</button>
+  </form>
+</div>
+{% empty %}<p class="muted">Nothing found.</p>{% endfor %}
+{% endblock %}

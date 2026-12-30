@@ -183,7 +183,7 @@ def run(conn):
         cur.execute("INSERT INTO account_flags (user_id, reason, score) "
                     "VALUES (%s, %s, %s)", (u, reason(feats[u]), s))
     days, series = build_series(conn, set(flagged))
-    spikes = find_spikes(days, series)
+    spikes = find_spikes(days, series, min_count=8)
     cur.execute("TRUNCATE topic_alerts")
     for s in spikes:
         cur.execute("INSERT INTO topic_alerts (topic, start_day, end_day, "

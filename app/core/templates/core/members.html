@@ -13,13 +13,30 @@
   <button type="submit">Filter</button>
 </form>
 <p class="muted">{{ members|length }} member{{ members|length|pluralize }}</p>
-{% for m in members %}
-<div class="card item">
-  <a href="{% url 'member_detail' m.username %}"><strong>{{ m.full_name|default:m.username }}</strong></a>
-  <span class="muted">{{ m.role|title }}{% if m.department %}, {{ m.department }}{% endif %}, {{ m.followers }} follower{{ m.followers|pluralize }}</span>
-  <div>{% for t in m.interest_tags %}<span class="tag">{{ t }}</span>{% endfor %}</div>
+{% if members %}
+<div class="members-grid">
+  {% for m in members %}
+  <article class="member-card">
+    <div>
+      <div class="member-head">
+        <span class="avatar" aria-hidden="true">{{ m.full_name|default:m.username|slice:":2" }}</span>
+        <div>
+          <a class="member-name" href="{% url 'member_detail' m.username %}">{{ m.full_name|default:m.username }}</a>
+          <div class="muted">@{{ m.username }}{% if m.department %} &middot; {{ m.department }}{% endif %}</div>
+        </div>
+      </div>
+      {% if m.interest_tags %}
+      <div style="margin-top:8px;">{% for t in m.interest_tags|slice:":5" %}<span class="tag">{{ t }}</span>{% endfor %}</div>
+      {% endif %}
+    </div>
+    <div class="member-foot">
+      <span><span class="role-pill">{{ m.role }}</span> <span class="muted">{{ m.followers }} follower{{ m.followers|pluralize }}</span></span>
+      <a class="btn secondary small" href="{% url 'member_detail' m.username %}">View profile</a>
+    </div>
+  </article>
+  {% endfor %}
 </div>
-{% empty %}
-<p>No members found.</p>
-{% endfor %}
+{% else %}
+<div class="empty-state">No members found matching your filters.</div>
+{% endif %}
 {% endblock %}

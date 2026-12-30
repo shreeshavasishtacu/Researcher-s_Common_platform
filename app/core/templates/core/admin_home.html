@@ -1,0 +1,28 @@
+{% extends "core/base.html" %}
+{% block title %}Admin{% endblock %}
+{% block content %}
+<h1>Administration</h1>
+{% include "core/_admin_nav.html" %}
+<div class="cards">
+  <div class="card"><div class="num">{{ stats.accounts }}</div>accounts ({{ stats.active }} active)</div>
+  <div class="card"><div class="num">{{ stats.flagged }}</div>flagged accounts</div>
+  <div class="card"><div class="num">{{ stats.posts }}</div>posts</div>
+  <div class="card"><div class="num">{{ stats.comments }}</div>comments</div>
+  <div class="card"><div class="num">{{ stats.saves }}</div>library saves</div>
+  <div class="card"><div class="num">{{ stats.papers }}</div>papers</div>
+  <div class="card"><div class="num">{{ stats.events_7d }}</div>events in the last 7 days</div>
+</div>
+<div class="card">
+  <h2>Needs attention</h2>
+  {% for f in flags %}
+  <p><strong>{{ f.full_name|default:f.username }}</strong><br><span class="muted">{{ f.reason }}</span></p>
+  {% empty %}<p class="muted">No flagged accounts.</p>{% endfor %}
+  <p><a href="{% url 'admin_flags' %}">Review all flags</a></p>
+</div>
+<div class="card">
+  <h2>Recent spike alerts</h2>
+  {% for a in alerts %}
+  <p><span class="tag">{{ a.topic }}</span> {{ a.start_day|date:"j M Y" }} to {{ a.end_day|date:"j M Y" }}, peak {{ a.peak_count }} a day</p>
+  {% empty %}<p class="muted">No alerts.</p>{% endfor %}
+</div>
+{% endblock %}

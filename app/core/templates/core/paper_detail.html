@@ -1,25 +1,89 @@
 {% extends "core/base.html" %}
 {% block title %}{{ paper.title }}{% endblock %}
 {% block content %}
-<div class="card">
+<article class="paper-card">
   <h1>{{ paper.title }}</h1>
-  <p class="muted">
-    {{ paper.authors|slice:":8"|join:", " }}{% if more_authors %} et al.{% endif %}
-    {% if paper.year %}, {{ paper.year }}{% endif %}
-    {% if paper.venue %}, {{ paper.venue }}{% endif %}
-  </p>
-  <p><strong>{{ saves }}</strong> member{{ saves|pluralize }} saved this.
-     Found in: {{ sources|join:", " }}.</p>
-  {% if paper.abstract %}<p>{{ paper.abstract|linebreaksbr }}</p>{% endif %}
-  <div>{% for t in paper.topics|slice:":8" %}<span class="tag">{{ t }}</span>{% endfor %}</div>
-  <p>
-    {% if paper.doi %}<a href="https://doi.org/{{ paper.doi|urlencode:'/' }}" target="_blank" rel="noopener noreferrer">DOI</a>{% endif %}
-    {% if paper.url|slice:":4" == "http" %} <a href="{{ paper.url }}" target="_blank" rel="noopener noreferrer">Source page</a>{% endif %}
-  </p>
-  {% if user.is_authenticated %}
-  <a class="btn" href="{% url 'post_new' %}?paper={{ paper.id }}">Discuss this paper</a>
+  {% if paper.authors %}
+  <p class="paper-authors">{{ paper.authors|slice:":8"|join:", " }}{% if more_authors %} et al.{% endif %}</p>
   {% endif %}
-</div>
+  <div class="paper-meta">
+    {% if paper.year %}<span><strong>Published:</strong> {{ paper.year }}</span>{% endif %}
+    {% if paper.venue %}<span><strong>Venue:</strong> {{ paper.venue }}</span>{% endif %}
+    <span><strong>{{ saves }}</strong> member{{ saves|pluralize }} saved this</span>
+    {% if sources %}<span class="meta-pill">Sources: {{ sources|join:", " }}</span>{% endif %}
+    {% if paper.openalex_short %}<span class="meta-pill">OpenAlex: {{ paper.openalex_short }}</span>{% endif %}
+    {% if paper.doi %}<span class="meta-pill">DOI: {{ paper.doi }}</span>{% endif %}
+  </div>
+  {% if paper.topics %}
+  <div>{% for t in paper.topics|slice:":8" %}<span class="tag">{{ t }}</span>{% endfor %}</div>
+  {% endif %}
+
+  {% if paper.abstract %}
+  <h2 style="margin-top:16px;">Abstract</h2>
+  <p class="paper-abstract">{{ paper.abstract|linebreaksbr }}</p>
+  {% endif %}
+
+  <div class="paper-actions">
+    {% if paper.pdf_url %}
+      <button type="button" class="btn" id="toggle-pdf-btn" onclick="togglePdfViewer()">
+        {% if show_pdf %}Hide PDF Preview{% else %}View PDF{% endif %}
+      </button>
+      <a class="btn secondary" href="{{ paper.pdf_url }}" target="_blank" rel="noopener noreferrer">Open PDF in New Tab</a>
+    {% endif %}
+    {% if paper.source_url %}
+      <a class="btn secondary" href="{{ paper.source_url }}" target="_blank" rel="noopener noreferrer">View at Source</a>
+    {% endif %}
+    {% if paper.doi_url and paper.doi_url != paper.source_url %}
+      <a class="btn secondary" href="{{ paper.doi_url }}" target="_blank" rel="noopener noreferrer">DOI Record</a>
+    {% endif %}
+    {% if paper.openalex_url %}
+      <a class="btn secondary" href="{{ paper.openalex_url }}" target="_blank" rel="noopener noreferrer">OpenAlex Record</a>
+    {% endif %}
+    {% if user.is_authenticated %}
+      <a class="btn subtle" href="{% url 'post_new' %}?paper={{ paper.id }}">Discuss this paper</a>
+    {% endif %}
+  </div>
+
+  <p class="muted" style="margin:10px 0 0; font-size:.85rem;">
+    {% if paper.pdf_url %}
+      Open-access PDF link available from source metadata (no local PDF file is stored in the database). If the embedded viewer is blocked by the publisher, use <strong>Open PDF in New Tab</strong> or <strong>View at Source</strong>.
+    {% elif paper.source_url %}
+      Full-text PDF is not stored locally in the database. Use <strong>View at Source</strong> to read the paper on the publisher or repository page.
+    {% else %}
+      Only bibliographic metadata and abstract are stored for this record (no external URL or PDF is available).
+    {% endif %}
+  </p>
+
+  {% if paper.pdf_url %}
+  <div id="pdf-viewer" class="pdf-viewer-box" {% if not show_pdf %}hidden{% endif %}>
+    <div class="pdf-viewer-bar">
+      <span><strong>PDF Preview</strong> &mdash; external open-access file</span>
+      <a class="btn secondary small" href="{{ paper.pdf_url }}" target="_blank" rel="noopener noreferrer">Open in new tab</a>
+    </div>
+    <iframe id="pdf-frame" class="pdf-frame"
+            src="{% if show_pdf %}{{ paper.pdf_url }}{% endif %}"
+            data-src="{{ paper.pdf_url }}"
+            title="PDF preview for {{ paper.title }}"></iframe>
+  </div>
+  <script>
+    function togglePdfViewer() {
+      var box = document.getElementById("pdf-viewer");
+      var frame = document.getElementById("pdf-frame");
+      var btn = document.getElementById("toggle-pdf-btn");
+      if (box.hidden) {
+        if (!frame.getAttribute("src")) {
+          frame.setAttribute("src", frame.getAttribute("data-src"));
+        }
+        box.hidden = false;
+        btn.textContent = "Hide PDF Preview";
+      } else {
+        box.hidden = true;
+        btn.textContent = "View PDF";
+      }
+    }
+  </script>
+  {% endif %}
+</article>
 
 {% if user.is_authenticated %}
 <form method="post" action="{% url 'paper_save' paper.id %}" class="card">
@@ -34,17 +98,17 @@
   <p><strong>Private note</strong> <span class="muted">(only you can see this)</span><br>
     <textarea name="note" rows="3" maxlength="2000">{{ my_save.note|default:'' }}</textarea></p>
   <button type="submit" name="action" value="save" class="btn">{% if my_save %}Update{% else %}Save{% endif %}</button>
-  {% if my_save %}<button type="submit" name="action" value="remove" class="btn">Remove</button>{% endif %}
+  {% if my_save %}<button type="submit" name="action" value="remove" class="btn secondary">Remove</button>{% endif %}
 </form>
 {% else %}
-<p class="muted"><a href="{% url 'login' %}?next={{ request.path }}">Log in</a> to save this paper.</p>
+<p class="muted"><a class="entity-pill" href="{% url 'login' %}?next={{ request.path }}">Log in</a> to save this paper.</p>
 {% endif %}
 
 <h2>Discussions about this paper</h2>
 {% for p in posts %}
 <div class="card item">
   <a href="{% url 'post_detail' p.id %}"><strong>{{ p.title }}</strong></a>
-  <span class="muted">by {{ p.full_name|default:p.username }}, {{ p.created_at|date:"j M Y" }}</span>
+  <span class="muted">by <a class="member-link" href="{% url 'member_detail' p.username %}">{{ p.full_name|default:p.username }}</a>, {{ p.created_at|date:"j M Y" }}</span>
 </div>
 {% empty %}
 <p class="muted">No posts yet.</p>

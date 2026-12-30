@@ -1,4 +1,7 @@
+import json
+import os
 import re
+from functools import lru_cache
 from django.contrib import messages
 from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
@@ -63,7 +66,9 @@ def members(request):
            WHERE (%s = '' OR u.full_name ILIKE %s OR u.username ILIKE %s
                   OR u.interests_text ILIKE %s
                   OR array_to_string(u.interest_tags, ' ') ILIKE %s)
-             AND (%s = '' OR d.id::text = %s)
+            AND (%s = '' OR d.id::text = %s)
+            AND u.role <> 'admin'
+             AND NOT EXISTS (SELECT 1 FROM account_flags f WHERE f.user_id = u.id)
            ORDER BY followers DESC, u.full_name
            LIMIT 100""",
         [q, like, like, like, like, dept, dept])
@@ -79,6 +84,8 @@ def member_detail(request, username):
            FROM users u LEFT JOIN departments d ON d.id = u.department_id
            WHERE u.username = %s""", [username])
     if profile is None:
+        raise Http404("No such member")
+    if profile["role"] == "admin" and getattr(request.user, "role", "") != "admin":
         raise Http404("No such member")
     uid = profile["id"]
     counts = fetch_one(
@@ -231,6 +238,7 @@ def list_posts(where, params, page):
             FROM posts p JOIN users u ON u.id = p.author_id
             LEFT JOIN papers pa ON pa.id = p.attached_paper_id
             WHERE p.parent_id IS NULL AND {where}
+                AND p.author_id NOT IN (SELECT user_id FROM account_flags)
             ORDER BY p.created_at DESC LIMIT %s OFFSET %s""",
         params + [PAGE_SIZE + 1, (page - 1) * PAGE_SIZE])
     has_next = len(rows) > PAGE_SIZE
@@ -379,6 +387,83 @@ def toggle_upvote(request, post_id):
 
 # ---------------------------------------------------------------- library (F3)
 
+@lru_cache(maxsize=1)
+def _openalex_pdf_index():
+    """Read open-access PDF URLs from existing raw OpenAlex JSON in MinIO, if reachable."""
+    idx = {}
+    try:
+        from minio import Minio
+        user = os.environ.get("MINIO_ROOT_USER")
+        pwd = os.environ.get("MINIO_ROOT_PASSWORD")
+        if not user or not pwd:
+            return idx
+        endpoint = os.environ.get("MINIO_ENDPOINT", "localhost:9000")
+        mc = Minio(endpoint, access_key=user, secret_key=pwd, secure=False)
+        for obj in mc.list_objects("raw", prefix="openalex/", recursive=True):
+            resp = mc.get_object("raw", obj.object_name)
+            try:
+                data = json.loads(resp.read())
+            finally:
+                resp.close()
+                resp.release_conn()
+            for w in data.get("results") or []:
+                loc = w.get("primary_location") or {}
+                pdf_url = loc.get("pdf_url") or ""
+                if loc.get("is_oa") and pdf_url.startswith(("http://", "https://")):
+                    idx[w["id"]] = pdf_url
+    except Exception:
+        return {}
+    return idx
+
+
+def _attach_paper_access(paper, source_rows=None, author_limit=5):
+    """Enrich a paper dict with honest source/OpenAlex/open-access PDF metadata."""
+    sources = []
+    openalex_id = paper.get("openalex_id") or ""
+    if source_rows is not None:
+        seen = set()
+        for r in source_rows:
+            src = r.get("source")
+            if src and src not in seen:
+                seen.add(src)
+                sources.append(src)
+            if src == "openalex" and not openalex_id and r.get("source_id"):
+                openalex_id = r["source_id"]
+        sources.sort()
+        paper["sources"] = sources
+    url = (paper.get("url") or "").strip()
+    doi = (paper.get("doi") or "").strip()
+    doi_url = f"https://doi.org/{doi}" if doi else ""
+    source_url = url if url.startswith(("http://", "https://")) else doi_url
+    pdf_url = ""
+    if url.startswith(("http://", "https://")) and url.lower().split("?")[0].endswith(".pdf"):
+        pdf_url = url
+    elif openalex_id:
+        pdf_url = _openalex_pdf_index().get(openalex_id, "")
+    paper["openalex_id"] = openalex_id
+    paper["openalex_short"] = openalex_id.rsplit("/", 1)[-1] if openalex_id else ""
+    paper["openalex_url"] = openalex_id if openalex_id.startswith(("http://", "https://")) else ""
+    paper["doi_url"] = doi_url
+    paper["source_url"] = source_url
+    paper["pdf_url"] = pdf_url
+    paper["more_authors"] = len(paper.get("authors") or []) > author_limit
+    return paper
+
+
+def _cluster_sources_map(canonical_ids):
+    if not canonical_ids:
+        return {}
+    rows = fetch_all(
+        """SELECT c.canonical_id, ps.source, ps.source_id
+           FROM paper_clusters c
+           JOIN paper_sources ps ON ps.paper_id = c.paper_id
+           WHERE c.canonical_id = ANY(%s)""", [canonical_ids])
+    by_cid = {}
+    for r in rows:
+        by_cid.setdefault(r["canonical_id"], []).append(r)
+    return by_cid
+
+
 def canonical_id(paper_id):
     row = fetch_one("SELECT canonical_id FROM paper_clusters WHERE paper_id = %s",
                     [paper_id])
@@ -403,10 +488,12 @@ def paper_detail(request, paper_id):
         """SELECT COUNT(DISTINCT s.user_id) AS n
            FROM saves s JOIN paper_clusters c ON c.paper_id = s.paper_id
            WHERE c.canonical_id = %s""", [cid])["n"]
-    sources = sorted({r["source"] for r in fetch_all(
-        """SELECT ps.source FROM paper_sources ps
+    source_rows = fetch_all(
+        """SELECT ps.source, ps.source_id FROM paper_sources ps
            JOIN paper_clusters c ON c.paper_id = ps.paper_id
-           WHERE c.canonical_id = %s""", [cid])})
+           WHERE c.canonical_id = %s""", [cid])
+    _attach_paper_access(paper, source_rows, author_limit=8)
+    sources = paper.get("sources") or []
     posts = fetch_all(
         """SELECT p.id, p.title, p.created_at, u.username, u.full_name
            FROM posts p JOIN users u ON u.id = p.author_id
@@ -422,10 +509,11 @@ def paper_detail(request, paper_id):
         my_collections = [r["collection"] for r in fetch_all(
             "SELECT DISTINCT collection FROM saves WHERE user_id = %s "
             "ORDER BY collection", [request.user.id])]
+    show_pdf = bool(paper["pdf_url"] and request.GET.get("view") == "pdf")
     return render(request, "core/paper_detail.html", {
         "paper": paper, "saves": saves, "sources": sources, "posts": posts,
         "my_save": my_save, "my_collections": my_collections,
-        "more_authors": len(paper["authors"] or []) > 8})
+        "more_authors": paper["more_authors"], "show_pdf": show_pdf})
 
 
 @login_required
@@ -466,7 +554,9 @@ def my_library(request):
         "SELECT collection, COUNT(*) AS n FROM saves WHERE user_id = %s "
         "GROUP BY collection ORDER BY collection", [uid])
     items = fetch_all(
-        """SELECT p.id, p.title, p.year, p.authors, s.collection, s.note, s.saved_at,
+        """SELECT p.id, p.title, p.abstract, p.year, p.authors, p.venue, p.doi, p.url, p.topics,
+                  s.collection, s.note, s.saved_at,
+                  COALESCE((SELECT canonical_id FROM paper_clusters WHERE paper_id = p.id), p.id) AS cid,
                   (SELECT COUNT(DISTINCT s2.user_id) FROM saves s2
                     JOIN paper_clusters c2 ON c2.paper_id = s2.paper_id
                     WHERE c2.canonical_id = (SELECT canonical_id FROM paper_clusters
@@ -474,6 +564,9 @@ def my_library(request):
            FROM saves s JOIN papers p ON p.id = s.paper_id
            WHERE s.user_id = %s AND (%s = '' OR s.collection = %s)
            ORDER BY s.saved_at DESC""", [uid, selected, selected])
+    smap = _cluster_sources_map([it["cid"] for it in items])
+    for it in items:
+        _attach_paper_access(it, smap.get(it["cid"], []))
     return render(request, "core/library.html", {
         "items": items, "collections": collections, "selected": selected})
 
@@ -482,19 +575,25 @@ def university_library(request):
     q = request.GET.get("q", "").strip()
     page = _page(request)
     rows = fetch_all(
-        """SELECT c.canonical_id AS id, p.title, p.year, p.authors,
+        """SELECT c.canonical_id AS id, p.title, p.abstract, p.year, p.authors,
+                  p.venue, p.doi, p.url, p.topics,
                   COUNT(DISTINCT s.user_id) AS saves
            FROM saves s
            JOIN paper_clusters c ON c.paper_id = s.paper_id
            JOIN papers p ON p.id = c.canonical_id
            WHERE (%s = '' OR p.title ILIKE %s)
-           GROUP BY c.canonical_id, p.title, p.year, p.authors
+           GROUP BY c.canonical_id, p.title, p.abstract, p.year, p.authors,
+                    p.venue, p.doi, p.url, p.topics
            ORDER BY saves DESC, p.title
            LIMIT %s OFFSET %s""",
         [q, f"%{q}%", PAGE_SIZE + 1, (page - 1) * PAGE_SIZE])
     has_next = len(rows) > PAGE_SIZE
+    items = rows[:PAGE_SIZE]
+    smap = _cluster_sources_map([it["id"] for it in items])
+    for it in items:
+        _attach_paper_access(it, smap.get(it["id"], []))
     return render(request, "core/library_university.html", {
-        "items": rows[:PAGE_SIZE], "q": q, "page": page, "prev": page - 1,
+        "items": items, "q": q, "page": page, "prev": page - 1,
         "nxt": page + 1, "has_next": has_next})
 
 # ---------------------------------------------------------------- search (F5)
@@ -618,3 +717,15 @@ def trends(request):
                ORDER BY f.score DESC""")
     return render(request, "core/trends.html", {
         "topics": topics, "used": used, "alerts": alerts, "flags": flags})
+
+# --------------------------------------------------------- research assistant (F8)
+
+@login_required
+def assistant(request):
+    q = request.GET.get("q", "").strip()[:300]
+    ctx = {"q": q}
+    if q:
+        from mining.assistant import ask
+        ctx.update(ask(q))
+        log_event(request.user.id, "search", None, q)
+    return render(request, "core/assistant.html", ctx)

@@ -1,0 +1,17 @@
+{% if m.rows %}
+<div style="overflow-x:auto">
+<table class="table heat">
+  <tr><th></th>{% for c in m.cols %}<th>{{ c }}</th>{% endfor %}</tr>
+  {% for r in m.rows %}
+  <tr><th>{{ r.name }}</th>{% for c in r.cells %}<td class="h{{ c.lvl }}">{{ c.n }}</td>{% endfor %}</tr>
+  {% endfor %}
+</table>
+</div>
+<div class="heat-scale" aria-hidden="true">
+  <span>Low</span>
+  <span class="box h0"></span><span class="box h2"></span><span class="box h4"></span><span class="box h6"></span><span class="box h8"></span>
+  <span>High</span>
+</div>
+{% else %}
+<div class="empty-state">No data available for this selection yet.</div>
+{% endif %}

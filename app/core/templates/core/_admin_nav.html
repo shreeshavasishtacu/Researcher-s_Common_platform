@@ -1,0 +1,7 @@
+<nav class="subnav" aria-label="Admin sections">
+  <a class="{% if current == 'admin_home' %}on{% endif %}" href="{% url 'admin_home' %}">Overview</a>
+  <a class="{% if current == 'admin_analytics' %}on{% endif %}" href="{% url 'admin_analytics' %}">Analytics</a>
+  <a class="{% if current == 'admin_users' %}on{% endif %}" href="{% url 'admin_users' %}">Accounts</a>
+  <a class="{% if current == 'admin_flags' %}on{% endif %}" href="{% url 'admin_flags' %}">Flags</a>
+  <a class="{% if current == 'admin_posts' %}on{% endif %}" href="{% url 'admin_posts' %}">Content</a>
+</nav>

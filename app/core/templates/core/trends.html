@@ -1,35 +1,69 @@
 {% extends "core/base.html" %}
-{% block title %}Trends{% endblock %}
+{% block title %}Trending{% endblock %}
 {% block content %}
-<h1>Trends and alerts</h1>
+<h1>Trending</h1>
+<form method="get" class="filters">
+  <label>Window
+    <select name="window">
+      {% for w, label in windows %}<option value="{{ w }}" {% if w == window %}selected{% endif %}>Last {{ label }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>Up to <input type="date" name="as_of" value="{{ as_of|date:'Y-m-d' }}"></label>
+  <button type="submit">Apply</button>
+</form>
+<p class="muted">Activity in the {{ window }} days up to {{ as_of|date:"j M Y" }}, compared with the {{ window }} days before. Darker bars are the current period.</p>
 
 <div class="card">
-  <h2>Trending topics</h2>
-  <form method="get" class="filters">
-    <label>As of <input type="date" name="as_of" value="{{ used|date:'Y-m-d' }}"></label>
-    <button type="submit">Replay</button>
-  </form>
-  <p class="muted">Posts and searches in the 7 days up to {{ used|date:"j M Y" }}, against what the previous 28 days predicted.</p>
+  <h2>Trending papers</h2>
+  {% for p in papers %}
+  <div class="trend-row">
+    <span class="rank">{{ forloop.counter }}</span>
+    <div class="body">
+      <a href="{% url 'paper_detail' p.id %}"><strong>{{ p.title }}</strong></a>
+      <div class="muted">{% if p.year %}{{ p.year }}, {% endif %}{{ p.saves }} save{{ p.saves|pluralize }} and {{ p.views }} view{{ p.views|pluralize }} in this period</div>
+    </div>
+    <span class="badge {{ p.kind }}">{{ p.label }}</span>
+    <div class="spark">{% for s in p.spark %}<i class="b{{ s.h }}{% if s.cur %} cur{% endif %}"></i>{% endfor %}</div>
+  </div>
+  {% empty %}<p class="muted">No papers are trending in this period.</p>{% endfor %}
+</div>
+
+<div class="card">
+  <h2>Hot discussions</h2>
+  {% for p in posts %}
+  <div class="trend-row">
+    <span class="rank">{{ forloop.counter }}</span>
+    <div class="body">
+      <a href="{% url 'post_detail' p.id %}"><strong>{{ p.title }}</strong></a>
+      <div class="muted">by {{ p.full_name|default:p.username }}, {{ p.replies }} new repl{{ p.replies|pluralize:"y,ies" }}, {{ p.votes }} upvote{{ p.votes|pluralize }}</div>
+      <div>{% for t in p.tags %}<span class="tag">{{ t }}</span>{% endfor %}</div>
+    </div>
+    <span class="badge {{ p.kind }}">{{ p.label }}</span>
+    <div class="spark">{% for s in p.spark %}<i class="b{{ s.h }}{% if s.cur %} cur{% endif %}"></i>{% endfor %}</div>
+  </div>
+  {% empty %}<p class="muted">No discussions are heating up in this period.</p>{% endfor %}
+</div>
+
+<div class="card">
+  <h2>Rising topics</h2>
   {% for t in topics %}
-  <p><span class="tag">{{ t.topic }}</span> {{ t.recent }} this week, expected {{ t.expected }}, <strong>{{ t.ratio|floatformat:1 }}x</strong></p>
-  {% empty %}<p class="muted">Nothing is trending in this window.</p>{% endfor %}
+  <div class="trend-row">
+    <span class="rank">{{ forloop.counter }}</span>
+    <div class="body">
+      <a class="tag" href="{% url 'posts_all' %}?tag={{ t.topic|urlencode }}">{{ t.topic }}</a>
+      <span class="muted">{{ t.count }} post{{ t.count|pluralize }} and searches in this period</span>
+    </div>
+    <span class="badge {{ t.kind }}">{{ t.label }}</span>
+    <div class="spark">{% for s in t.spark %}<i class="b{{ s.h }}{% if s.cur %} cur{% endif %}"></i>{% endfor %}</div>
+  </div>
+  {% empty %}<p class="muted">No topics are rising in this period.</p>{% endfor %}
 </div>
 
-<div class="card">
-  <h2>Spike alerts</h2>
+<details class="card">
+  <summary>Sudden spikes detected earlier ({{ alerts|length }})</summary>
   {% for a in alerts %}
-  <p><span class="tag">{{ a.topic }}</span> {{ a.start_day|date:"j M Y" }} to {{ a.end_day|date:"j M Y" }}, peak {{ a.peak_count }} a day, score {{ a.peak_score }}
-     <a href="?as_of={{ a.end_day|date:'Y-m-d' }}">replay</a></p>
-  {% empty %}<p class="muted">No spikes detected.</p>{% endfor %}
-</div>
-
-{% if user.role == "admin" %}
-<div class="card">
-  <h2>Flagged accounts (admin)</h2>
-  {% for f in flags %}
-  <p><a href="{% url 'member_detail' f.username %}"><strong>{{ f.full_name|default:f.username }}</strong></a>,
-     {{ f.posts }} posts, score {{ f.score|floatformat:2 }}<br><span class="muted">{{ f.reason }}</span></p>
-  {% empty %}<p class="muted">No accounts flagged.</p>{% endfor %}
-</div>
-{% endif %}
+  <p><span class="tag">{{ a.topic }}</span> {{ a.start_day|date:"j M Y" }} to {{ a.end_day|date:"j M Y" }}, peak {{ a.peak_count }} a day
+     <a href="?as_of={{ a.end_day|date:'Y-m-d' }}&window=7">replay</a></p>
+  {% empty %}<p class="muted">None.</p>{% endfor %}
+</details>
 {% endblock %}

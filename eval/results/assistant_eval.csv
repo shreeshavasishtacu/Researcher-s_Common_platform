@@ -1,0 +1,4 @@
+queries,keyword_passage_p3,hybrid_passage_p3
+all queries,0.467,0.756
+exact-term queries,0.722,0.889
+paraphrase queries,0.296,0.667
